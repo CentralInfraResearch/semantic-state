@@ -1,0 +1,8 @@
+{
+  "id": "CIR-03-C001",
+  "statement": "Does preserving value origin and observation certainty improve semantic decisions over value-only comparison?",
+  "status": "proposed",
+  "evidence_refs": [],
+  "review_refs": [],
+  "falsification_criteria": "Check cross-language equivalence, FULL/DELTA semantics, negative controls and decision errors."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "CIR-03",
+  "title": "Provenance-Preserving Semantic State",
+  "schema_version": "0.1.0",
+  "stage": "proposal",
+  "source_organization": "CentralInfraCore",
+  "prior_art_search_seeds": [
+    "RFC 6243",
+    "RFC 8342",
+    "YANG NMDA"
+  ],
+  "methodology": "Check cross-language equivalence, FULL/DELTA semantics, negative controls and decision errors."
+}
