@@ -101,7 +101,7 @@ The empirical target must therefore be decision correctness against a preregiste
 
 The current pinned implementation and conformance artifacts support mechanism-level statements. The local cic-observe-core revision previously inspected is not available from its public remote at that SHA and remains excluded from the reproducible source inventory. No independent operational ground truth, blinded adjudication, corpus-wide decision accuracy, or claim-level scientific review is recorded. CIR-03-C001 remains proposed.
 
-**References:** [Forms pinned source and corpus](https://github.com/CentralInfraCore/cic-primitive-forms/tree/3656153ca44cfeb902a5b3b73a6104e7ba325efe); [Engine pinned source and differential corpus](https://github.com/CentralInfraCore/cic-primitive-engine/tree/91c412d30fd4d510bcf0c9550125fcb84013f840); [RFC 8342](https://www.rfc-editor.org/rfc/rfc8342.html); [Buneman et al. 2001](https://doi.org/10.1007/3-540-44503-X_20); [Buneman et al. 2008](https://doi.org/10.1007/s00778-007-0080-z).
+**References:** [Forms pinned source and corpus](https://github.com/CentralInfraCore/cic-primitive-forms/tree/3656153ca44cfeb902a5b3b73a6104e7ba325efe); [Engine pinned source and differential corpus](https://github.com/CentralInfraCore/cic-primitive-engine/tree/91c412d30fd4d510bcf0c9550125fcb84013f840); [RFC 8342](https://www.rfc-editor.org/rfc/rfc8342.html); [Buneman et al. 2001](https://doi.org/10.1007/3-540-44503-X_20); [Benjelloun et al. 2008](https://doi.org/10.1007/s00778-007-0080-z).
 
 ## v0.5 revision note
 
