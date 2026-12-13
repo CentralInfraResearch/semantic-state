@@ -1,0 +1,101 @@
+# Provenienciaőrző szemantikai állapot: eredet, megfigyelési bizonyosság és döntési határok
+
+**Munkakézirat v0.7 · 2026-12-13**  
+**Kutatási állítás:** CIR-03-C001 — proposed  
+**Megerősítő eredmény:** nincs  
+**Review-státusz:** draft; szakmai lektorálás még nem történt
+
+## Absztrakt
+
+A tanulmány azt vizsgálja, hogy az érték eredetének és a megfigyelés bizonyosságának megőrzése megváltoztatja-e a szemantikai állapotdöntések helyességét egy csak értékeket figyelembe vevő alapvonalhoz képest. A CIC Forms meglévő kódja normalizálás közben megőrzi, hogy egy értéket kifejezetten megadtak-e, vagy a séma alapértelmezése szolgáltatta. A rögzített Forms–Engine L2 útvonal forrásvizsgálata azonban azt mutatja, hogy a híd eredet-metaadat nélkül továbbítja a mezőértékeket. Az útvonal által ténylegesen használt Engine-revízió az összehasonlítás előtt authored eredetűként rekonstruálja a beérkező szándékot. A jelenlegi upstream döntési pont ezért csak értékalapú. Emellett a rögzített forrásszerződések nem határoznak meg olyan oracle-döntést, amelynek csak az eredet megváltozása esetén el kellene térnie. Ilyen forrásszerződés nélkül eredetérzékeny ground-truth eset nem adható meg saját szabály kitalálása nélkül. Ezért V/O kísérlet vagy megerősítő eredmény nem szerepel. A rendelkezésre álló evidencia forrásszintű integrációs határt és meglévő implementációs mechanizmusokat mutat, de nem igazol jobb döntési pontosságot, szemantikai megfelelőséget vagy kutatási állítást.
+
+## 1. Bevezetés és kutatási kérdés
+
+A szemantikai állapot-összehasonlítás során azonos skalárértékek eltérő előzményekből származhatnak. Egy kifejezetten megadott mezőérték és ugyanaz az alapértelmezésből származó érték egy értékalapú eljárásban egyenlő lehet, miközben eredetük későbbi szabályozási vagy auditkérdésben számíthat. Kapcsolódó különbség a megfigyelés bizonyossága: a le nem kérdezett mező nem feltétlenül egyenértékű azzal a mezővel, amelyről megfigyeltük, hogy hiányzik. Az „ismeretlen” és a „nincs jelen” összevonása megváltoztathatja a döntés jelentését.
+
+A CIR-03 azt vizsgálja, hogy az értékeredet és a megfigyelési bizonyosság megőrzése javítja-e a downstream szemantikai döntések helyességét. A kutatási kérdés:
+
+> **Forrásban definiált és függetlenül indokolt döntési szabályok mellett helyesebb döntéseket eredményez-e az értékeredet és a megfigyelési bizonyosság megőrzése, mint egy explicit, csak értékalapú alapvonal?**
+
+A kérdés szűkebb annál, hogy általában hasznos-e a proveniencia vagy az eredet-metaadat. A metaadat megőrzése önmagában nem bizonyít pontosságjavulást. A többletinformációnak el kell jutnia a döntési határig, ott változtatnia kell a döntést, ahol ezt a ground truth előírja, és változatlanul kell hagynia az eredetérzéketlen kontrollokat.
+
+A CIR-03-C001 státusza **proposed**. Az állításszintű evidencia- és review-hivatkozások üresek. Az itt közölt forrásaudit feltáró implementációs evidencia, nem megerősítő összehasonlítás vagy claim promotion.
+
+## 2. Kapcsolódó munkák
+
+Az eredet-metaadatnak jelentős előzményei vannak. Az [RFC 8342, Network Management Datastore Architecture, 5.3.4. szakasza](https://www.rfc-editor.org/rfc/rfc8342.html) a működési adatok eredet-metaadatait definiálja, többek között intended, dynamic, system, learned, default és unknown eredeteket. Az adatbázis-proveniencia kutatása megkülönbözteti a where-provenienciát, amely a forráshelyeket azonosítja, a why-provenienciától, amely megmutatja, mely forrástények hatottak egy kimenetre. Későbbi munkák a bizonytalanságot és az eredetvonalat együtt modellezik ([Buneman, Khanna és Tan, ICDT 2001](https://doi.org/10.1007/3-540-44503-X_20); [Benjelloun, Das Sarma, Halevy és mtsai., VLDB Journal 2008](https://doi.org/10.1007/s00778-007-0080-z)).
+
+E munkák jelentős előzményt adnak a proveniencia, eredetvonal és eredet-metaadat terén. Az itt áttekintett bizonyítékok alapján azonban nem válaszolják meg, hogy a kifejezetten megadott/alapértelmezett eredet és a megfigyelési bizonyosság adott kombinációja változtatja-e a döntések helyességét a CIC Forms–Engine útvonalán. Az összevetés kezdeti, nem szisztematikus áttekintés, nem újdonsági értékelés. Az RFC 6243 és a YANG NMDA keresési irányként merült fel, de relevanciájukat és lefedettségüket ez a draft nem vizsgálta.
+
+## 3. Kutatási terv
+
+A tervezett összehasonlítás két döntési feltételt használ:
+
+- **V (csak érték):** a döntési eljárás értékeket és a többi rögzített bemenetet kapja meg, de nem kap értékeredet-metaadatot.
+- **O (eredetérzékeny):** ugyanazokat a bemeneteket kapja meg, kiegészítve a forrásban definiált eredet- és megfigyelésbizonyossági információval.
+
+Minden eset kimenetét az implementációs címkéktől függetlenül meghatározott ground truth-hoz kell mérni. A tervnek eredetérzékeny eseteket is tartalmaznia kell, ahol a forrásban megadott szabály eltérő döntést ír elő, valamint eredetérzéketlen kontrollokat, ahol önmagában az eredetváltoztatás nem módosíthatja a döntést. Jelölt esetcsaládok: authored és defaulted értékek egyenlősége; explicit, hiányzó és unknown megfigyelés; FULL és DELTA megfigyelés; valamint olyan kollekciók, ahol a sorrend változik, de a stabil elemazonosság nem. További jelölt kontroll a hibás vagy duplikált kulcs, illetve a nyelvek közötti egyezés.
+
+A teljes, review-zható protokollhoz verziózott fixture-korpusz, explicit döntési feladat, függetlenül alátámasztott ground-truth szabályok, a hiányos megfigyelések reprezentációja és az implementációs címkékre vak adjudikáció szükséges. Az elfogadott protokoll elsődleges végpontja a párosított pontosságkülönbség; a false acceptance, false drift, tartózkodás/unknown kezelés és nyelvek közötti eltérés külön eredmény marad. A helyes tartózkodást el kell különíteni a döntési lefedettségtől. A korpusz nincs befagyasztva, V/O mérési eredmény nincs.
+
+A kritikus tervezési előfeltétel az oracle: olyan forrásban definiált vagy másként függetlenül indokolt szabály, amely az eset eredetét és bizonyosságát a helyes döntéshez kapcsolja. Enélkül az eredetérzékeny címke kutatói kitalálás lenne, nem ground truth. Ha ilyen oracle nem határozható meg, az eset nem jogosult megerősítő pontozásra, és feloldatlan marad.
+
+## 4. Implementáció és forrásalap
+
+### 4.1 Forms-reprezentáció
+
+A Forms 3656153ca44cfeb902a5b3b73a6104e7ba325efe revíziójánál a Rust- és Go-implementáció közös konformanciakorpuszt használ. A forrás dokumentumok feldolgozását, primitívek pars-olását és kibocsátását, sémához kötött validációt, rövid és kibővített reprezentáció közötti átalakítást, valamint olyan normalizálást ír le, amely alkalmazza a séma alapértékeit, miközben megőrzi az érték eredetét. A denormalizálás így el tudja különíteni a megadott értékeket a beillesztett defaultoktól. A policy-feloldást pozíciók tényleges hozzáférési és módosítási szabályait leíró adat reprezentálja.
+
+A [rögzített projektkontraktus](https://github.com/CentralInfraCore/cic-primitive-forms/blob/3656153ca44cfeb902a5b3b73a6104e7ba325efe/README.md), a [Go-normalizáló implementáció](https://github.com/CentralInfraCore/cic-primitive-forms/blob/3656153ca44cfeb902a5b3b73a6104e7ba325efe/go/normalizewithpolicy.go), a [kulcsos materializálás](https://github.com/CentralInfraCore/cic-primitive-forms/blob/3656153ca44cfeb902a5b3b73a6104e7ba325efe/go/materialize_keyed.go) és a közös [konformanciakorpusz](https://github.com/CentralInfraCore/cic-primitive-forms/tree/3656153ca44cfeb902a5b3b73a6104e7ba325efe/corpus) ellenőrizhetővé teszi ezeket a mechanizmusokat. A Forms megőrzi az érték eredetét és kiszámítja a policy-felületeket; ezek a mechanizmusok önmagukban nem döntik el, hogy egy megfigyelt infrastruktúraállapot elfogadható-e, egy szereplő jogosult-e, vagy végre kell-e hajtani egy műveletet.
+
+### 4.2 Engine-reprezentáció és L2-híd
+
+Egy külön felülvizsgált Engine-revízió, 91c412d30fd4d510bcf0c9550125fcb84013f840, materializált objektumon dolgozik, és elkülöníti a mezők összehasonlítását/osztályozását, a kollekció-topológiát és elemazonosságot, a teljes objektum kiértékelését, valamint a digestprojekciókat. A Rust- és Go-implementációkat közös differenciális vektorokkal ellenőrzik. A [rögzített kontraktus](https://github.com/CentralInfraCore/cic-primitive-engine/blob/91c412d30fd4d510bcf0c9550125fcb84013f840/README.md), a [Rust-konformanciaértékelő](https://github.com/CentralInfraCore/cic-primitive-engine/blob/91c412d30fd4d510bcf0c9550125fcb84013f840/engine/src/conformance.rs), a [kollekcióazonossági logika](https://github.com/CentralInfraCore/cic-primitive-engine/blob/91c412d30fd4d510bcf0c9550125fcb84013f840/engine/src/collection.rs) és a [differenciális korpusz](https://github.com/CentralInfraCore/cic-primitive-engine/tree/91c412d30fd4d510bcf0c9550125fcb84013f840/conformance/differential) írja le a forrásreview célpontját. Az Engine korai fejlesztésűként, API-ja instabilként van leírva. Ez a Rust-revízió **nem** az az Engine-kiértékelő, amelyet az alább tárgyalt Forms L2 CI futtat.
+
+A Forms L2 teszt intentOf(m) függvénye mezőértékeket továbbít az Engine-nek; az eredet, képesség és Forms-projekciós digest nem kerül be a protocol-2 intent mapbe. A CI-ben használt tényleges Engine-revízió a Forms pin-fájljában és workflow-jában rögzített 109d3e2b57b7b21bef3c5e29e2f2335e422b9860 Go-commit. Ezen a verzión a [protocol-2 request típus](https://github.com/CentralInfraCore/cic-primitive-engine/blob/109d3e2b57b7b21bef3c5e29e2f2335e422b9860/go/evalcli/v2.go) értéktérképet visz át; az [adapter](https://github.com/CentralInfraCore/cic-primitive-engine/blob/109d3e2b57b7b21bef3c5e29e2f2335e422b9860/go/evalcli/evalcli.go) minden beérkező intentet Authored eredetűként állít elő; a [plan](https://github.com/CentralInfraCore/cic-primitive-engine/blob/109d3e2b57b7b21bef3c5e29e2f2335e422b9860/go/plan/plan_v2.go) pedig feloldja a mezőértékeket az összehasonlításhoz.
+
+Az elvi adatút:
+
+**megadott dokumentum → Forms parse/validálás/normalizálás eredettel → materializált objektum → L2-híd → Engine-összehasonlítás → konformancia- vagy drift-evidencia**
+
+A vizsgált L2-híd jelenleg eltávolítja az eredethordozó információt az Engine-döntés előtt. Az adatút ezért megszakad az eredet továbbításában, noha a Forms reprezentációja megőrzi azt.
+
+## 5. Eredmények és rendelkezésre álló evidencia
+
+A forrásszintű eredmény szerint a jelenlegi upstream Forms–Engine L2 útvonal döntési határa csak értékeket használ. A Forms képes authored vagy schema_default eredetet materializálni, de az intentOf(m) csak értékeket továbbít. A Go Engine-adapter ezután minden beérkező intentet authored eredetűként rekonstruál, a plan pedig feloldott értékeket hasonlít össze. A meglévő útvonal így nem tudja végrehajtani a vizsgálat által előírt eredetérzékeny feltételt.
+
+A meglévő [Forms L2 CI-futás](https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/47526432543) sikeresen lefuttatta a valós értékelőt és receipt-ellenőrzéseket. Nem vizsgál eredetérzékeny döntést, ezért nem V/O eredmény.
+
+A külön felülvizsgált Rust-forráspin alapján leírható egy forrásból levezetett eredetérzéketlen kontrolljelölt: az értéket, lefedettséget és plant változatlanul tartva az intent bizonyítékát Authored(v)-ről SchemaDefault(v)-re változtatjuk; a plan::evaluate mindkettőt ugyanarra az értékre oldja fel összehasonlítás előtt. Ez kódból levezetett várt ekvivalencia, **nem végrehajtott teszt, nem L2-eredmény és nem független ground-truth megfigyelés**.
+
+A rögzített forrásszerződések nem írnak elő olyan oracle-döntést, amelynek csak az eredet megváltozásakor el kell térnie. Ezért saját, forrásban nem szereplő policy bevezetése nélkül jelenleg nem alakítható ki eredetérzékeny ground-truth eset. V/O-futtatás, összehasonlító pontossági eredmény vagy megerősítő eredmény nincs.
+
+## 6. Diszkusszió
+
+A fő eredmény integrációs és oracle-határ, nem annak bizonyítéka, hogy az eredetérzékeny döntések jobbak vagy rosszabbak. A vizsgált Forms-forrásban van eredetőrző normalizálás, de az L2-híd nem viszi el az eredetet az Engine döntési pontjáig. Emellett a jelenlegi forrásszerződésekből nem vezethető le olyan döntési szabály, amely eredetérzékeny oracle-t adna. Két külön akadályról van szó: a felület módosítása elérhetővé tenné az eredetet, de nem mondaná meg, melyik döntés helyes; az oracle meghatározása önmagában nem juttatná el az eredetet a jelenlegi L2 útvonal értékelőjéhez.
+
+Az Engine közös differenciális vektorai megmutathatják, hogy az implementációk egyeznek a deklarált esetekben. Nem bizonyítják, hogy az esetek lefedik a releváns állapotteret, vagy hogy az egyező ítélet független működési igazságnak felel meg. Hasonlóképpen a kiválasztott digestprojekciók rögzítenek bizonyos kanonikus reprezentációkat; a digest vagy konformanciadöntés önmagában nem bizonyítja egy megfigyelés igazságát.
+
+A forrásból levezetett eredetérzéketlen kontroll hasznos jövőbeli protokolljelölt lehet: azt ellenőrizheti, hogy a többlet-metaadat változatlanul hagyja-e azokat a döntéseket, amelyeknél az oracle invarianciát kíván. Nem helyettesíti az eredetérzékeny esetet, és nem oldja meg a hiányzó upstream L2-utat. A hiányzó szemantikát biztosító lokális shim megváltoztatná a vizsgált rendszert; ilyet itt nem használtunk.
+
+## 7. Korlátok
+
+Ez implementációs és forrásaudit, nem szisztematikus szakirodalmi áttekintés vagy megerősítő kísérlet. A korábbi forrásfelmérésben vizsgált lokális cic-observe-core revízió ezen SHA-n nem érhető el a nyilvános távoli repositoryból; a reprodukálható forrásleltárból kizártuk, amíg nem azonosítható hozzá megváltoztathatatlan nyilvános revízió.
+
+Nincs rögzítve független működési ground truth, vak adjudikáció, befagyasztott verziózott korpusz, korpuszszintű döntési pontosság vagy állításszintű tudományos review. A protokoll elsődleges végpontja rögzített, de korpuszszintű mérés nem történt. A forrásból levezetett Rust-kontroll nincs lefuttatva. A meglévő L2 CI a valós értékelőt és receipt-eket teszteli, az eredetérzékeny viselkedést nem. A külön felülvizsgált Rust Engine-pin nem azonos a hivatkozott L2 CI által használt Go Engine-revízióval.
+
+A szakirodalmi áttekintés előzetes. Az RFC 6243 és a YANG NMDA keresési irány, amelynek relevanciáját és lefedettségét még nem értékeltük. A repository CI sikere csak az adott szoftverellenőrzéseket igazolja; a CIR-03-C001-et nem validálja.
+
+## 8. Következtetés
+
+A CIR-03 azt kérdezi, hogy az értékeredet és a megfigyelési bizonyosság javítja-e a szemantikai döntések helyességét egy csak értékalapú alapvonalhoz képest. A vizsgált Forms-forrás megőrzi az eredetet a normalizálás során, de a rögzített L2-híd csak értékeket továbbít, és az adott CI által használt Engine-útvonal authored eredetűként rekonstruálja a beérkező intentet. Hiányzik az eredetérzékeny esetek címkézéséhez szükséges, forrásban meghatározott döntési oracle is. A jelenlegi evidencia ezért konkrét integrációs határt és blokkolt kísérlettervet támaszt alá, nem összehasonlító eredményt. A CIR-03-C001 státusza proposed; megerősítő eredmény és claim promotion nincs.
+
+## Hivatkozások
+
+1. [CIC Primitive Forms, rögzített forrás és konformanciakorpusz, 3656153ca44cfeb902a5b3b73a6104e7ba325efe commit](https://github.com/CentralInfraCore/cic-primitive-forms/tree/3656153ca44cfeb902a5b3b73a6104e7ba325efe), többek között a [projektkontraktussal](https://github.com/CentralInfraCore/cic-primitive-forms/blob/3656153ca44cfeb902a5b3b73a6104e7ba325efe/README.md), [normalizáló implementációval](https://github.com/CentralInfraCore/cic-primitive-forms/blob/3656153ca44cfeb902a5b3b73a6104e7ba325efe/go/normalizewithpolicy.go), [kulcsos materializálással](https://github.com/CentralInfraCore/cic-primitive-forms/blob/3656153ca44cfeb902a5b3b73a6104e7ba325efe/go/materialize_keyed.go), [L2-teszttel](https://github.com/CentralInfraCore/cic-primitive-forms/blob/3656153ca44cfeb902a5b3b73a6104e7ba325efe/go/l2_engine_test.go) és [korpussszal](https://github.com/CentralInfraCore/cic-primitive-forms/tree/3656153ca44cfeb902a5b3b73a6104e7ba325efe/corpus).
+2. [CIC Primitive Engine, külön felülvizsgált forrás és differenciális korpusz, 91c412d30fd4d510bcf0c9550125fcb84013f840 commit](https://github.com/CentralInfraCore/cic-primitive-engine/tree/91c412d30fd4d510bcf0c9550125fcb84013f840), többek között a [kontraktussal](https://github.com/CentralInfraCore/cic-primitive-engine/blob/91c412d30fd4d510bcf0c9550125fcb84013f840/README.md), [Rust-konformanciaértékelővel](https://github.com/CentralInfraCore/cic-primitive-engine/blob/91c412d30fd4d510bcf0c9550125fcb84013f840/engine/src/conformance.rs), [kollekcióazonossági logikával](https://github.com/CentralInfraCore/cic-primitive-engine/blob/91c412d30fd4d510bcf0c9550125fcb84013f840/engine/src/collection.rs) és [differenciális korpusszal](https://github.com/CentralInfraCore/cic-primitive-engine/tree/91c412d30fd4d510bcf0c9550125fcb84013f840/conformance/differential).
+3. [CIC Primitive Engine Go-kiértékelő, 109d3e2b57b7b21bef3c5e29e2f2335e422b9860 commit](https://github.com/CentralInfraCore/cic-primitive-engine/tree/109d3e2b57b7b21bef3c5e29e2f2335e422b9860), többek között a [protocol-2 requesttel](https://github.com/CentralInfraCore/cic-primitive-engine/blob/109d3e2b57b7b21bef3c5e29e2f2335e422b9860/go/evalcli/v2.go), [adapterrel](https://github.com/CentralInfraCore/cic-primitive-engine/blob/109d3e2b57b7b21bef3c5e29e2f2335e422b9860/go/evalcli/evalcli.go) és [plan-kiértékeléssel](https://github.com/CentralInfraCore/cic-primitive-engine/blob/109d3e2b57b7b21bef3c5e29e2f2335e422b9860/go/plan/plan_v2.go).
+4. [RFC 8342, Network Management Datastore Architecture](https://www.rfc-editor.org/rfc/rfc8342.html).
+5. Buneman, P., Khanna, S. és Tan, W.-C. (2001). “Why and Where: A Characterization of Data Provenance.” ICDT 2001. [https://doi.org/10.1007/3-540-44503-X_20](https://doi.org/10.1007/3-540-44503-X_20).
+6. Benjelloun, O., Das Sarma, A., Halevy, A. Y., Theobald, M. és Widom, J. (2008). “Databases with Uncertainty and Lineage.” VLDB Journal. [https://doi.org/10.1007/s00778-007-0080-z](https://doi.org/10.1007/s00778-007-0080-z).
+7. [Forms L2 evaluator és receipt CI-futás](https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/47526432543).
