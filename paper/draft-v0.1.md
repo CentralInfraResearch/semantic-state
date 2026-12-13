@@ -68,13 +68,7 @@ The digest projection commits to selected canonical representations; it does not
 
 The current conformance corpus supplies candidate mechanics and negative controls; it does not by itself establish the benefit or correctness of a decision policy. CIR-03-C001 remains proposed.
 
-### Source-level L2 integration finding (v0.6)
 
-A source audit of the pinned Forms L2 path found a concrete integration boundary. Forms commit `3656153ca44cfeb902a5b3b73a6104e7ba325efe` materializes keyed fields with `authored` or `schema_default` provenance and includes that field in its materialized projection. The L2 test's `intentOf(m)` then forwards only field values to the Engine; provenance, capability, and the Forms projection digest do not enter the protocol-2 intent map.
-
-The actual Engine revision used by that CI is `109d3e2b57b7b21bef3c5e29e2f2335e422b9860`, as recorded by the Forms L2 pin file and workflow. The protocol adapter constructs each incoming intent as `Authored`, and the plan's conformance path resolves field values for comparison. The separately cited Engine Rust revision `91c412d30fd4d510bcf0c9550125fcb84013f840` is a source-review pin, not the executable in the cited L2 run. The [existing L2 CI run](https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/47526432543) passed its real evaluator and receipt checks, but it does not test an origin-aware decision.
-
-**Result:** the current upstream L2 route is value-only at the decision boundary. An O condition cannot be run through that route without changing the upstream interface or adding a local shim that supplies semantics absent from the source contract. This work did neither. The current pinned contracts define provenance representation but do not specify an oracle action that must differ when only origin changes. No origin-sensitive or origin-insensitive paired ground-truth case, V/O measurement, or accuracy result is claimed. The proposed experiment remains blocked at integration and oracle availability.
 
 ### Research implication
 
@@ -117,6 +111,15 @@ The current pinned implementation and conformance artifacts support mechanism-le
 
 Corrected the ICDT 2001 DOI in the reference list and made the contribution boundary explicit: CIR-03 tests the decision value of combining origin and observation-certainty semantics in the pinned Forms/Engine path; it does not claim provenance novelty. No empirical result or claim-status change is introduced.
 
+
+
+### Source-level L2 integration finding (v0.6)
+
+A source audit of the pinned Forms L2 path found a concrete integration boundary. Forms commit `3656153ca44cfeb902a5b3b73a6104e7ba325efe` materializes keyed fields with `authored` or `schema_default` provenance and includes that field in its materialized projection. The L2 test's `intentOf(m)` then forwards only field values to the Engine; provenance, capability, and the Forms projection digest do not enter the protocol-2 intent map.
+
+The actual Engine revision used by that CI is `109d3e2b57b7b21bef3c5e29e2f2335e422b9860`, as recorded by the Forms L2 pin file and workflow. The protocol adapter constructs each incoming intent as `Authored`, and the plan's conformance path resolves field values for comparison. The separately cited Engine Rust revision `91c412d30fd4d510bcf0c9550125fcb84013f840` is a source-review pin, not the executable in the cited L2 run. The [existing L2 CI run](https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/47526432543) passed its real evaluator and receipt checks, but it does not test an origin-aware decision.
+
+**Result:** the current upstream L2 route is value-only at the decision boundary. An O condition cannot be run through that route without changing the upstream interface or adding a local shim that supplies semantics absent from the source contract. This work did neither. The current pinned contracts define provenance representation but do not specify an oracle action that must differ when only origin changes. No origin-sensitive or origin-insensitive paired ground-truth case, V/O measurement, or accuracy result is claimed. The proposed experiment remains blocked at integration and oracle availability.
 
 ## v0.6 revision note
 
