@@ -40,7 +40,7 @@ Before a confirmatory run, demonstrate the Forms input/output, the origin field�
 
 ## 4. Ground truth and cases
 
-Freeze each case and its expected result before either condition is run. Two adjudicators record the pinned source rule, task, expected `ACCEPT`, `REJECT`, `NOT_COMPARABLE`, or `MUST_ABSTAIN` outcome, and rationale. Resolve disagreements through a third blinded adjudicator. Preserve original labels and decisions. If the source does not determine an outcome, retain the case as `UNVERIFIABLE`.
+Freeze each case and its expected action before either condition is run. Two adjudicators record the pinned source rule, task, expected `ACCEPT`, `REJECT`, `NOT_COMPARABLE`, or `MUST_ABSTAIN` action, and rationale. Resolve disagreements through a third blinded adjudicator. Preserve original labels and decisions. If the source does not determine an outcome, retain the case as `UNVERIFIABLE`, not `MUST_ABSTAIN` (which is an affirmative oracle action).
 
 Required case families:
 
@@ -57,26 +57,32 @@ Required case families:
 
 Exact corpus size and source frame are not set in this draft; they must be fixed before outcomes and before any result-guided case changes.
 
-## 5. Outcomes and denominators
+## 5. Outcomes, primary criterion, and denominators
 
-For each registered case, preserve exactly one eligibility label: `ADJUDICABLE`, `UNVERIFIABLE`, or predeclared `OUT_OF_SCOPE`. Each condition’s output is `CORRECT`, `INCORRECT`, `ABSTAIN`, `INVALID_OR_ERROR`, or `NO_OUTPUT`.
+For each registered case, preserve exactly one eligibility label: `ADJUDICABLE`, `UNVERIFIABLE`, or predeclared `OUT_OF_SCOPE`. Each condition emits one action (`ACCEPT`, `REJECT`, `NOT_COMPARABLE`, or `ABSTAIN`) or one execution state (`INVALID_OR_ERROR`, `NO_OUTPUT`). The ground-truth action `MUST_ABSTAIN` is matched only by output `ABSTAIN`. Thus a correct abstention is correct on a `MUST_ABSTAIN` case; abstaining on an `ACCEPT`, `REJECT`, or `NOT_COMPARABLE` case is not an exact match.
 
-Let `N` be adjudicable cases; `D` valid decision outputs; `A` abstentions; `E` incorrect decisions; `F` invalid/error/no-output cases. Report counts and denominators:
+### Primary endpoint and decision rule
 
-- accuracy: correct / `N` (abstention is not correct);
-- error rate: `E / N`;
-- selective error: `E / D`;
-- decision coverage: `D / N`;
-- abstention rate: `A / N`;
-- failure rate: `F / N`;
-- false acceptance: incorrect ACCEPT / all ground-truth REJECT cases;
-- false rejection: incorrect REJECT / all ground-truth ACCEPT cases;
+The primary endpoint is the paired difference `accuracy_O − accuracy_V` in exact-oracle action match on the preregistered, origin-sensitive `ADJUDICABLE` cases. The denominator is all such cases; `ABSTAIN` on a decision-required case, `INVALID_OR_ERROR`, and `NO_OUTPUT` are not exact matches. On `MUST_ABSTAIN` cases, `ABSTAIN` is an exact match.
+
+An origin-aware result supports the preregistered finite-corpus claim only if: (1) the primary paired difference is greater than zero; (2) decision coverage in O is not lower than V on decision-required cases (zero non-inferiority margin); (3) O does not increase false acceptance; and (4) O leaves origin-insensitive negative controls unchanged. Otherwise the result does not meet the success criterion; if the integration or evidence gates fail, report `INCONCLUSIVE`. This is a finite-corpus decision rule, not a population-wide significance claim.
+
+### Required metrics
+
+Let `N` be all adjudicable cases; `N_sensitive` the origin-sensitive adjudicable cases; `N_decision` the cases whose expected action is not `MUST_ABSTAIN`; `N_abstain` the `MUST_ABSTAIN` cases. Report counts and denominators:
+
+- exact-action accuracy: exact expected action / `N`, and separately on `N_sensitive`;
+- primary paired difference: exact-action accuracy O minus V on the same `N_sensitive` pairs;
+- decision coverage: valid non-`ABSTAIN` actions / `N_decision`; report O and V separately;
+- correct abstention: `ABSTAIN` / `N_abstain`; report O and V separately;
+- abstention rate and invalid/error/no-output rate, each over its applicable adjudicable denominator;
+- false acceptance: incorrect `ACCEPT` / all ground-truth `REJECT` cases;
+- false rejection: incorrect `REJECT` / all ground-truth `ACCEPT` cases;
 - paired V/O disagreement / pairs with valid outputs in both conditions;
 - origin-insensitive negative-control change rate / evaluable negative-control pairs;
 - Rust–Go disagreement / identical vectors evaluated by both implementations.
 
-Also report `UNVERIFIABLE`, `OUT_OF_SCOPE`, failures, and missing outputs; never drop them from the report. A zero denominator is `N/A`, not zero. Do not combine abstention and error into one score.
-
+Also report `UNVERIFIABLE`, `OUT_OF_SCOPE`, failures, and missing outputs; never drop them from the report. A zero denominator is `N/A`, not zero. Keep exact-action correctness separate from decision coverage and correct abstention; do not score a correct required abstention as an error.
 ## 6. Blinding, controls, and falsification
 
 Freeze labels and case order, then run conditions under anonymized IDs. Adjudicators remain blind to condition and implementation labels until ground truth is locked. Record unblinding and any adjudication changes with original value and rationale.
