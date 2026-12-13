@@ -1,6 +1,3 @@
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
 # CIR-03-EXP-001 — Controlled Comparison Protocol
 
 **Version:** 0.1.0-draft  
