@@ -16,13 +16,14 @@ This does not test provenance in general and does not establish that the full Fo
 | Component | Starting pin | Intended role |
 |---|---|---|
 | `cic-primitive-forms` | `3656153ca44cfeb902a5b3b73a6104e7ba325efe` | Normalize values and preserve authored/default/derived origin |
-| `cic-primitive-engine` | `91c412d30fd4d510bcf0c9550125fcb84013f840` | Evaluate conformance and represent observation coverage |
+| Actual Engine used by Forms L2 CI (Go) | `109d3e2b57b7b21bef3c5e29e2f2335e422b9860` | Evaluator built by the pinned L2 workflow |
+| Separately reviewed Engine Rust source | `91c412d30fd4d510bcf0c9550125fcb84013f840` | Source review only; not the executable used by the cited Forms L2 CI |
 | Forms supported subset | blob `7ae38aec809099b7a512c3061aeb9abddf637550` | Implemented subset boundary |
 | Engine `plan.rs` | blob `a3934e5188424637b2298f59d48102c2873790e1` | Object-level evaluation |
 | Engine `conformance.rs` | blob `d4bb24eb24a06a49098bc0f66f59123e4e9f018e` | Field comparison and coverage |
 | Engine `materialized.rs` | blob `d8618a72f1536ff3fc1d6a34eec836ab385d3f0f` | Materialized provenance/coverage model |
 
-These are starting pins. Before measurement, verify the actual executable path and record any integration commits. A mismatch requires a reviewed protocol amendment.
+The Forms L2 workflow at commit `3656153ca44cfeb902a5b3b73a6104e7ba325efe` reads `testdata/p5/l2-engine-pin.txt` and builds the Go evaluator from Engine `109d3e2b57b7b21bef3c5e29e2f2335e422b9860`. The `91c412d...` Rust files listed below are not what that L2 job executes. At the tested bridge, Forms' keyed materialization contains origin but `intentOf(m)` forwards only values; the Engine protocol adapter reconstructs every intent as Authored. The proposed O condition is therefore unavailable on the current upstream L2 contract. No surrogate V/O logic or outcome was introduced. A reviewed upstream interface change and source-defined origin-sensitive oracle are prerequisites; until then, an L2 V/O trial is blocked, not merely unrun.
 
 ## 3. Conditions
 
