@@ -2,7 +2,7 @@
 
 **Working manuscript v0.6 · 2026-12-13**
 
-**Claim:** CIR-03-C001, proposed. **Empirical results:** not yet available. **Not peer reviewed.**
+**Claim:** CIR-03-C001, proposed. **Comparative V/O results:** none; source audit found the current L2 path drops origin before Engine evaluation. **Not peer reviewed.**
 
 ## Abstract
 
