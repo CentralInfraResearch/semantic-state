@@ -45,3 +45,26 @@ The [cic-primitive-engine README at commit 91c412d](https://github.com/CentralIn
 [RFC 8342, Network Management Datastore Architecture](https://www.rfc-editor.org/rfc/rfc8342), defines origin metadata for operational data, including intended, dynamic, system, learned, default, and unknown origins. This is direct prior art for representing data origin. The CIR-03 question must therefore be narrower than whether origin metadata is useful in general: it concerns whether the specific combination of origin and observation-certainty semantics changes decision outcomes relative to an explicit value-only baseline under controlled cases.
 
 This initial comparison is not a novelty assessment. A versioned corpus, decision ground truth, metrics, and broader review of provenance and partial-observation literature remain necessary before measurement.
+
+
+## v0.3 — Implementation-level mechanism analysis
+
+### Forms: syntax, schema, and origin-preserving normalization
+
+At pinned Forms revision `3656153ca44cfeb902a5b3b73a6104e7ba325efe`, Rust and Go implementations share a conformance corpus. The library parses/emits primitive documents, validates against a pinned schema, and converts short and expanded representations. Its normalization path resolves schema defaults while retaining value origin; denormalization can therefore distinguish authored values from injected defaults rather than returning only the final scalar. Policy resolution is represented as data describing effective access and modification rules for each position. The [pinned project contract](https://github.com/CentralInfraCore/cic-primitive-forms/blob/3656153ca44cfeb902a5b3b73a6104e7ba325efe/README.md), [normalization implementation](https://github.com/CentralInfraCore/cic-primitive-forms/blob/3656153ca44cfeb902a5b3b73a6104e7ba325efe/go/normalizewithpolicy.go), and shared [conformance corpus](https://github.com/CentralInfraCore/cic-primitive-forms/tree/3656153ca44cfeb902a5b3b73a6104e7ba325efe/corpus) make the behavior inspectable.
+
+This mechanism preserves **where a value came from** and computes policy surfaces. It does not itself decide whether an observed infrastructure state should be accepted, whether an actor is authorized, or whether an action should execute. Those are downstream decisions and must not be attributed to normalization.
+
+### Engine: materialized object and conformance verdict
+
+At pinned Engine revision `91c412d30fd4d510bcf0c9550125fcb84013f840`, the Engine operates on a closed materialized object rather than reinterpreting authored YAML. Its implementation separates field comparison/classification, collection topology and element identity, whole-object evaluation, and digest projections. Rust and Go peers are checked against shared differential vectors. See the [pinned Engine contract](https://github.com/CentralInfraCore/cic-primitive-engine/blob/91c412d30fd4d510bcf0c9550125fcb84013f840/README.md), [conformance evaluator](https://github.com/CentralInfraCore/cic-primitive-engine/blob/91c412d30fd4d510bcf0c9550125fcb84013f840/engine/src/conformance.rs), [collection identity logic](https://github.com/CentralInfraCore/cic-primitive-engine/blob/91c412d30fd4d510bcf0c9550125fcb84013f840/engine/src/collection.rs), and [differential corpus](https://github.com/CentralInfraCore/cic-primitive-engine/tree/91c412d30fd4d510bcf0c9550125fcb84013f840/conformance/differential).
+
+A useful abstract pipeline is:
+
+`authored document → Forms parse/validate/normalize (with origin) → materialized object → Engine field/collection comparison → conformance or drift evidence`.
+
+The digest projection commits to selected canonical representations; it does not turn a verdict into proof of observation truth. The Engine is described as early, and the available differential corpus establishes cross-language agreement on its declared vectors, not decision accuracy against an independent operational ground truth.
+
+### Research implication
+
+The testable question is narrower than whether provenance is generally useful: under controlled cases, does retaining origin and certainty change a downstream decision relative to value-only comparison, and are those changes correct against predeclared ground truth? Tests should include authored versus defaulted equality, missing versus unknown observations, list identity/reordering, malformed or duplicate keys, and cross-language agreement. The current conformance corpus supplies candidate mechanics and negative controls; it does not by itself establish the benefit or correctness of a decision policy. CIR-03-C001 remains proposed.
