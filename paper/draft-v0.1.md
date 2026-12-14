@@ -1,6 +1,6 @@
 # Provenance-Preserving Semantic State: Origin, Observation Certainty, and Decision Boundaries
 
-**Working manuscript v0.11 · 2026-12-14**  
+**Working manuscript v0.12 · 2026-12-14**  
 **Research claim:** CIR-03-C001 — proposed  
 **Confirmatory result:** none  
 **Review status:** research draft; not peer reviewed
@@ -30,6 +30,19 @@ CIR-03-C001 remains **proposed** and references CIR-03-E001; it has no review re
 Origin metadata has established prior art. [RFC 8342, Network Management Datastore Architecture, §5.3.4](https://www.rfc-editor.org/rfc/rfc8342.html) defines origin metadata for operational data, including intended, dynamic, system, learned, default, and unknown origins. Database provenance research distinguishes where-provenance, which identifies source locations, from why-provenance, which identifies source facts that influenced an output. Later work models uncertainty together with lineage ([Buneman, Khanna, and Tan, ICDT 2001](https://doi.org/10.1007/3-540-44503-X_20); [Benjelloun, Das Sarma, Halevy et al., VLDB Journal 2008](https://doi.org/10.1007/s00778-007-0080-z)).
 
 These works establish substantial prior art for provenance, lineage, and origin metadata. They do not, on the evidence reviewed here, answer whether the particular combination of authored/defaulted origin and observation certainty changes the correctness of decisions in the CIC Forms–Engine path. This comparison is an initial, non-systematic review and is not a novelty assessment. RFC 6243 and YANG NMDA were identified as search leads, but their relevance and coverage have not been reviewed in this draft.
+
+### Provenance already informs formal queries and operational decisions
+
+Provenance is not limited to retrospective explanation. Provenance semirings give an algebraic account of why-provenance for positive relational queries and Datalog (Green, Karvounarakis, and Tannen, PODS 2007, [DOI 10.1145/1265530.1265535](https://doi.org/10.1145/1265530.1265535); [full paper](https://www.cs.ucdavis.edu/~green/papers/pods07.pdf)). W3C PROV Constraints define validity and consistency conditions for provenance records; satisfying those constraints does not establish that a recorded event is true, fresh, or trustworthy ([W3C Recommendation, §§2–3](https://www.w3.org/TR/prov-constraints/)).
+
+More directly, Keshavarz, Huynh, and Moreau use provenance at runtime for online quality and completion decisions in CollabMap, with explicit validity, reliability, and completion measures (2014, [DOI 10.1007/978-3-319-16462-5_4](https://doi.org/10.1007/978-3-319-16462-5_4); [author full text](https://eprints.soton.ac.uk/365013/1/ProvenanceForOnlineDecisionMaking.pdf)). Calvanese et al. propagate provenance through ontology-based data access and query answering, while Bourgaux et al. formalize provenance for ELHr and analyze the algebraic structure needed for reasoning (IJCAI 2019, [DOI 10.24963/ijcai.2019/224](https://doi.org/10.24963/ijcai.2019/224); IJCAI 2020, [DOI 10.24963/ijcai.2020/258](https://doi.org/10.24963/ijcai.2020/258)). These results falsify broad novelty claims about provenance-aware decisions or provenance-preserving reasoning.
+
+The remaining question is not whether provenance can affect decisions in general. It is whether, in the specified Forms–Engine path, value origin and observation certainty are separately preserved and independently decision-relevant under an oracle fixed from source semantics. Existing work makes that a testable systems question, not a general provenance novelty claim. The current L2 path loses origin before the decision point, and the independent oracle remains absent.
+
+
+### Gap-closure finding: provenance plus source reliability already supports decision inference
+
+A direct counterexample to a broad “provenance becomes decision-relevant” novelty claim is Chapman, Blaustein, and Elsaesser's *Provenance-based Belief* (TAPP 2010). Their causal model combines provenance dependencies with assessed accuracy of data sources and transformations to infer belief in a state of the world; the paper explicitly argues that provenance alone is insufficient for rigorous trust decisions ([full conference paper, abstract and model](https://www.usenix.org/legacy/event/tapp10/tech/full_papers/chapman.pdf)). This is conceptually close to separating lineage from observation reliability, although it is a probabilistic data-trust model rather than the CIR Forms–Engine path and does not establish the CIC-specific effect. Accordingly, neither provenance-sensitive decisions nor the combination of lineage and confidence can be claimed as new. The defensible open question is narrower: whether value origin and observation certainty are separately transmitted and independently alter decisions under a source-derived oracle in the pinned Forms–Engine integration. That requires an origin-aware upstream path and independent oracle; literature cannot substitute for either.
 
 ## 3. Research design
 
@@ -121,3 +134,16 @@ The package references the pinned Forms source, the exact L2 workflow and Engine
 5. Buneman, P., Khanna, S., & Tan, W.-C. (2001). “Why and Where: A Characterization of Data Provenance.” ICDT 2001. [https://doi.org/10.1007/3-540-44503-X_20](https://doi.org/10.1007/3-540-44503-X_20).
 6. Benjelloun, O., Das Sarma, A., Halevy, A. Y., Theobald, M., & Widom, J. (2008). “Databases with Uncertainty and Lineage.” VLDB Journal. [https://doi.org/10.1007/s00778-007-0080-z](https://doi.org/10.1007/s00778-007-0080-z).
 7. [Forms L2 evaluator and receipt CI run](https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/47526432543).
+
+### Additional literature reviewed
+
+- W3C Provenance Working Group. (2013). PROV Constraints. W3C Recommendation. https://www.w3.org/TR/prov-constraints/.
+
+### Additional literature reviewed
+
+- Green, T. J., Karvounarakis, G., & Tannen, V. (2007). Provenance Semirings. *Proceedings of PODS 2007*, 31–40. https://doi.org/10.1145/1265530.1265535.
+- Keshavarz, A. S., Huynh, T. D., & Moreau, L. (2014). Provenance for Online Decision Making. *LNCS 8628*, 44–55. https://doi.org/10.1007/978-3-319-16462-5_4.
+- Calvanese, D., et al. (2019). Enriching Ontology-based Data Access with Provenance. *Proceedings of IJCAI 2019*, 1616–1623. https://doi.org/10.24963/ijcai.2019/224.
+- Bourgaux, M.-L., et al. (2020). Provenance for the Description Logic ELHr. *Proceedings of IJCAI 2020*, 1862–1869. https://doi.org/10.24963/ijcai.2020/258.
+- Chapman, A., Blaustein, B., & Elsaesser, C. (2010). Provenance-based Belief. *Proceedings of the USENIX Workshop on the Theory and Practice of Provenance (TaPP 2010)*. https://www.usenix.org/legacy/event/tapp10/tech/full_papers/chapman.pdf.
+
