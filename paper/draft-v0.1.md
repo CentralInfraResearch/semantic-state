@@ -74,6 +74,12 @@ At the separately reviewed Rust source pin, a source-derived origin-insensitive 
 
 The pinned source contracts do not specify an oracle action that must differ when only origin changes. Consequently, no origin-sensitive ground-truth case can presently be formed without introducing a policy not defined by the source. No V/O run, comparative accuracy result, or confirmatory result is reported.
 
+## Historical evidence integration
+
+The Engine WP3 acceptance records 58 shared protocol-2 vectors and a fixed 355-mutant population. The initial test set killed 280 of 327 viable mutants, with 34 survivors and 13 timeouts; the corrected tests killed 324, with three survivors classified as equivalent or unreachable by construction, while 28 mutants were non-viable in both counts. These repeated runs concern one mutant population, not 710 independent mutants. A separate Forms L2 run accepted seven receipts and rejected 34 altered or foreign receipts. Source inspection shows the Forms-to-Engine key/value bridge drops origin and the adapter reconstructs `Authored`; this is an integration-boundary finding, not evidence that origin-aware decisions improve accuracy. The proposed V/O study still needs an independent oracle and origin × certainty separation.
+
+The item-level provenance, scope, relation, source revision, deduplication family and limitations are recorded in [the historical evidence dossier](../artifacts/CIR-03-E001-dossier.json). The dossier is an evidence index, not a substitute for the pinned upstream records. Raw upstream SHA-256 values not available in this pass remain marked UNKNOWN.
+
 ## 6. Discussion
 
 The principal result is an integration and oracle boundary, not evidence that origin-aware decisions are better or worse. Origin-preserving normalization exists in the inspected Forms source, but the tested L2 bridge does not carry origin to the Engine decision. Separately, the current source contracts provide no decision rule from which to derive an origin-sensitive oracle. These are distinct blockers: changing the interface alone would make origin available but would not determine which decision is correct; defining an oracle alone would not make the current L2 route deliver origin to the evaluator.

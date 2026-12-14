@@ -1,0 +1,87 @@
+{
+  "schema": "cir-historical-evidence-dossier/1",
+  "as_of": "2026-12-14",
+  "topic": "CIR-03",
+  "claim_id": "CIR-03-C001",
+  "claim_relation": "partial",
+  "claim_scope": "The claim remains proposed. Relations below are item-specific; this aggregate relation does not promote or settle the claim.",
+  "evidence_family": "C3-WP3-acceptance",
+  "original_purpose": "Cross-language protocol parity, mutation sensitivity, and Forms-to-Engine evidence/receipt integration validation.",
+  "scope": "58 shared protocol-2 vectors; fixed 355 mutant population; Forms L2 workflow and receipt cases; selected FULL/DELTA gates.",
+  "measurement_unit": "shared vector, mutant, receipt/evidence case, integration CI run",
+  "metrics": {
+    "shared_vectors": 58,
+    "mutants_total": 355,
+    "first_killed": 280,
+    "first_survived": 34,
+    "first_timeout": 13,
+    "nonviable_both": 28,
+    "corrected_killed": 324,
+    "corrected_survived": 3,
+    "corrected_timeout": 0,
+    "l2_receipts_accepted": 7,
+    "l2_altered_or_foreign_receipts_rejected": 34
+  },
+  "sources": [
+    {
+      "id": "C3-WP3",
+      "repository": "CentralInfraCore/cic-primitive-engine",
+      "commit": "91c412d30fd4d510bcf0c9550125fcb84013f840",
+      "path": "docs/WP3-ACCEPTANCE.md and protocol-2 vectors",
+      "url": "https://github.com/CentralInfraCore/cic-primitive-engine/tree/91c412d30fd4d510bcf0c9550125fcb84013f840",
+      "family": "C3-WP3-acceptance",
+      "role": "Go/Rust shared-vector and mutation acceptance",
+      "raw_sha256": "UNKNOWN:not rehashed in this integration pass",
+      "relation": "partial"
+    },
+    {
+      "id": "C3-FORMS-L2",
+      "repository": "CentralInfraCore/cic-primitive-forms",
+      "commit": "3656153ca44cfeb902a5b3b73a6104e7ba325efe",
+      "path": ".github/workflows/l2-engine.yml and workflow run 47526432543",
+      "url": "https://github.com/CentralInfraCore/cic-primitive-forms/tree/3656153ca44cfeb902a5b3b73a6104e7ba325efe",
+      "family": "C3-forms-engine-l2",
+      "role": "receipt binding and origin propagation boundary",
+      "raw_sha256": "UNKNOWN:CI artifact not rehashed in this pass",
+      "relation": "partial"
+    },
+    {
+      "id": "C3-FULL-DELTA",
+      "repository": "CentralInfraCore/cic-primitive-forms",
+      "commit": "c9580ef90795dc1aab2aeeb2797fa178c4017ed0",
+      "path": "P1 workflow and DELTA-DIFF-GATE.md",
+      "url": "https://github.com/CentralInfraCore/cic-primitive-forms/tree/c9580ef90795dc1aab2aeeb2797fa178c4017ed0",
+      "family": "C3-forms-full-delta",
+      "role": "implemented full/diff workflow; docs contradict current workflow; direct diff run not pinned",
+      "raw_sha256": "UNKNOWN:job artifacts not rehashed in this pass",
+      "relation": "contradictory"
+    }
+  ],
+  "deduplication": {
+    "family": "C3-WP3-acceptance",
+    "rule": "Multiple files, CI logs, artifact manifests, retries, or repeat runs from the same source family are not counted as independent studies. The listed source rows retain their distinct roles but may share one underlying run/population."
+  },
+  "trust_assumptions": [
+    "The Go/Rust comparison is limited to the shared 58-vector corpus",
+    "Go side is often in-process; Rust CLI subprocess; external Python digest oracle absent",
+    "L2 receipt results rely on the pinned workflow and CI environment; the Engine reconstructs Authored after the key/value bridge"
+  ],
+  "counterevidence_and_negative_results": [
+    "Two runs over the same 355 mutants are repeated executions, not 710 unique mutants",
+    "28 non-viable mutants excluded; the 3 corrected survivors are classified unreachable/equivalent, not proof of total correctness",
+    "The L2 test demonstrates an information-transfer boundary, not an origin-aware decision experiment",
+    "FULL success does not prove DELTA mode ran; documentation and workflow disagree",
+    "B2 publication/signing is unimplemented"
+  ],
+  "known_limitations": [
+    "Two runs over the same 355 mutants are repeated executions, not 710 unique mutants",
+    "28 non-viable mutants excluded; the 3 corrected survivors are classified unreachable/equivalent, not proof of total correctness",
+    "The L2 test demonstrates an information-transfer boundary, not an origin-aware decision experiment",
+    "FULL success does not prove DELTA mode ran; documentation and workflow disagree",
+    "B2 publication/signing is unimplemented"
+  ],
+  "raw_primary_artifact_digests": "UNKNOWN unless a full SHA-256 value is explicitly recorded per source; source Git commits and immutable URLs pin the referenced revision but are not substitutes for raw-file SHA-256.",
+  "interpretation": "The historical acceptance supports corpus-bounded parity and regression sensitivity. The original origin-aware decision claim still lacks an independent oracle and factorial separation of origin from certainty.",
+  "minimum_future_protocol": "Define an independent, source-based oracle before constructing cases. Use a 2×2 design (value origin × observation certainty), include origin-sensitive and insensitive cases, score correctness separately from decision coverage and asymmetric costs, then run end-to-end through the actual Forms→L2→Engine path. Keep missing upstream semantics explicitly blocked.",
+  "executed_in_this_package": false
+}

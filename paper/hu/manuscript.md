@@ -74,6 +74,12 @@ A külön felülvizsgált Rust-forráspin alapján leírható egy forrásból le
 
 A rögzített forrásszerződések nem írnak elő olyan oracle-döntést, amelynek csak az eredet megváltozásakor el kell térnie. Ezért saját, forrásban nem szereplő policy bevezetése nélkül jelenleg nem alakítható ki eredetérzékeny ground-truth eset. V/O-futtatás, összehasonlító pontossági eredmény vagy megerősítő eredmény nincs.
 
+## Történeti evidencia integrálása
+
+Az Engine WP3 acceptance 58 közös protocol-2 vektort és egy rögzített, 355 mutánsból álló halmazt rögzít. A kezdeti tesztkészlet a 327 életképes mutánsból 280-at ölt meg; 34 túlélő és 13 timeout maradt. A korrigált tesztek 324-et öltek meg, három túlélőt ekvivalensnek vagy konstrukció szerint elérhetetlennek minősítettek; 28 mutáns mindkét összesítésben nem volt életképes. Ezek ismételt futások ugyanazon mutánspopuláción, nem 710 független mutáns. Egy külön Forms L2 futás hét receiptet elfogadott és 34 módosított vagy idegen receiptet elutasított. A forráskód szerint a Forms–Engine kulcs/érték híd elhagyja az eredetet, az adapter pedig `Authored` értéket állít vissza. Ez integrációs határ, nem bizonyíték arra, hogy az eredetérzékeny döntés pontosabb. A tervezett V/O vizsgálathoz továbbra is független oracle és az eredet × bizonyosság tényezők szétválasztása kell.
+
+A tételenkénti eredet, hatókör, kapcsolat, forrásrevízió, deduplikációs család és korlát a [történeti evidencia-dossziéban](../../artifacts/CIR-03-E001-dossier.json) található. A dosszié evidenciaindex, nem helyettesíti a rögzített upstream forrásokat. Az ebben a körben nem ellenőrzött nyers upstream SHA-256 értékek UNKNOWN státuszban maradnak.
+
 ## 6. Diszkusszió
 
 A fő eredmény integrációs és oracle-határ, nem annak bizonyítéka, hogy az eredetérzékeny döntések jobbak vagy rosszabbak. A vizsgált Forms-forrásban van eredetőrző normalizálás, de az L2-híd nem viszi el az eredetet az Engine döntési pontjáig. Emellett a jelenlegi forrásszerződésekből nem vezethető le olyan döntési szabály, amely eredetérzékeny oracle-t adna. Két külön akadályról van szó: a felület módosítása elérhetővé tenné az eredetet, de nem mondaná meg, melyik döntés helyes; az oracle meghatározása önmagában nem juttatná el az eredetet a jelenlegi L2 útvonal értékelőjéhez.
