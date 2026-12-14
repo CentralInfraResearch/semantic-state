@@ -1,13 +1,13 @@
 # CIR-03-EXP-001 — Controlled Comparison Protocol
 
-**Version:** 0.1.0-draft  
+**Version:** 0.2.0-draft  
 **Status:** Review draft; not frozen  
 **Claim:** CIR-03-C001 remains `proposed`  
 **Measurement:** Not started
 
 ## 1. Question and claim boundary
 
-Compare decisions made from values plus observation coverage against decisions made from the same values and coverage with value-origin metadata retained. The test is whether origin-aware input improves decisions on predeclared cases where origin matters without changing outcomes on origin-insensitive controls.
+Version 0.1’s V/O contrast holds observation coverage fixed within each matched case and therefore estimates an origin effect only. It does not estimate a separate observation-certainty effect. Version 0.2 proposes, but does not freeze, a factorial extension if both factors remain in scope: V (no origin, no certainty metadata), O (origin only), C (certainty only), and OC (both). Compare V/O and C/OC at matched certainty for origin effects; compare V/C and O/OC at matched origin for certainty effects. The current upstream path cannot execute all four conditions, and no experiment has run. The primary estimand, multiplicity rule, and interaction analysis remain unfrozen pending oracle and corpus review.
 
 This does not test provenance in general and does not establish that the full Forms–Engine–Relay path is integrated. The pinned Forms and Engine artifacts demonstrate relevant component mechanisms; existing Rust/Go conformance vectors demonstrate agreement on declared vectors, not end-to-end decision accuracy.
 
@@ -27,13 +27,20 @@ The Forms L2 workflow at commit `3656153ca44cfeb902a5b3b73a6104e7ba325efe` reads
 
 ## 3. Conditions
 
-Use matched cases with the same task, values, schema, and observation data.
+Use matched cases with the same task, values, schema, and observation data. The available protocol v0.1 contrast (V versus O) holds coverage information fixed and therefore estimates an origin effect only.
 
-- **V — value-only baseline:** values and the preregistered coverage information are supplied; authored/default/derived origin is withheld. The baseline’s handling of missing, null, and abstention must be frozen first.
-- **O — origin-aware:** same values and coverage, plus origin from the pinned Forms output. No extra business rules may be added only to O.
-- **Coverage outcomes:** `Observed`, `Absent`, `Unobserved`, and `Unknown` are analyzed separately from the origin effect.
+The proposed factorial conditions are:
 
-An origin field that is merely stored but does not reach and affect the decision path does not count as an origin-aware implementation result.
+| Condition | Origin metadata | Observation-certainty metadata |
+|---|---|---|
+| V | withheld | withheld |
+| O | supplied | withheld |
+| C | withheld | supplied |
+| OC | supplied | supplied |
+
+Certainty metadata must be defined independently of value origin and must have a pinned upstream representation. The same case, values, schema, and source-defined policy are used across all applicable conditions. Compare V/O and C/OC for origin effects at fixed certainty; compare V/C and O/OC for certainty effects at fixed origin. Do not treat `Observed`, `Absent`, `Unobserved`, and `Unknown` as interchangeable values; their source-defined semantics must be adjudicated separately.
+
+An origin or certainty field that is merely stored but does not reach and affect the decision path does not count as an implemented factor. The existing L2 integration gate remains blocking. No surrogate logic may stand in for the missing upstream path.
 
 ### Integration readiness gate
 
@@ -93,6 +100,8 @@ Required controls include origin-insensitive pairs, distinct coverage states, ma
 The claimed decision benefit is unsupported if O does not improve the preregistered primary error measure, introduces offsetting false-acceptance/rejection errors, changes origin-insensitive controls, or reduces selective error only by abstaining more. A result dominated by unverifiable cases, missing outputs, language disagreement, or an unproven integration path is **inconclusive**, not a win or falsification.
 
 ## 7. Freeze and limitations
+
+The primary endpoint and success rule in v0.1 apply only to the origin contrast at fixed coverage. A factorial extension cannot inherit them as a joint origin-and-certainty claim. Before measurement, a reviewed version must choose its primary estimand(s), multiplicity handling, and whether an interaction is confirmatory or descriptive. Error classes and abstention remain separately reported; do not introduce a scalar loss score unless weights are justified independently and frozen before outcomes.
 
 Before measurement, freeze the corpus, source pins/digests, ground truth, conditions, baseline rules, exclusions, seed/order, metrics, and executable commands. Post-freeze changes require a new version and preserve the old protocol and outputs.
 

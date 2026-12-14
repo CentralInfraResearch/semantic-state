@@ -1,6 +1,6 @@
 # Provenienciaőrző szemantikai állapot: eredet, megfigyelési bizonyosság és döntési határok
 
-**Munkakézirat v0.7 · 2026-12-13**  
+**Munkakézirat v0.8 · 2026-12-14**  
 **Kutatási állítás:** CIR-03-C001 — proposed  
 **Megerősítő eredmény:** nincs  
 **Review-státusz:** draft; szakmai lektorálás még nem történt
@@ -39,6 +39,10 @@ Minden eset kimenetét az implementációs címkéktől függetlenül meghatáro
 A teljes, review-zható protokollhoz verziózott fixture-korpusz, explicit döntési feladat, függetlenül alátámasztott ground-truth szabályok, a hiányos megfigyelések reprezentációja és az implementációs címkékre vak adjudikáció szükséges. Az elfogadott protokoll elsődleges végpontja a párosított pontosságkülönbség; a false acceptance, false drift, tartózkodás/unknown kezelés és nyelvek közötti eltérés külön eredmény marad. A helyes tartózkodást el kell különíteni a döntési lefedettségtől. A korpusz nincs befagyasztva, V/O mérési eredmény nincs.
 
 A kritikus tervezési előfeltétel az oracle: olyan forrásban definiált vagy másként függetlenül indokolt szabály, amely az eset eredetét és bizonyosságát a helyes döntéshez kapcsolja. Enélkül az eredetérzékeny címke kutatói kitalálás lenne, nem ground truth. Ha ilyen oracle nem határozható meg, az eset nem jogosult megerősítő pontozásra, és feloldatlan marad.
+
+Az értékeredet és a megfigyelés bizonyossága külön tényező. A jelenlegi V/O összevetés a megfigyelési információt rögzítve csak az eredet hatását becsülheti. Ha mindkét tényezőt vizsgáljuk, a V, O, C és OC négy feltételű terv szükséges; ennek elsődleges becsléseit, kölcsönhatását és többszörös összehasonlításait még előre rögzíteni kell, ezért ez a bővítés nincs befagyasztva.
+
+A ground truth-ot a vizsgált rendszer szabályaitól független forrásokból kell levezetni. A korpuszban eredetérzékeny és eredet-inszenzitív esetek egyaránt legyenek; az előbbiek kiválasztása önmagában nem bizonyítja, hogy az eredet a valós feladatokban gyakran releváns. A döntési pontosság mellett külön kell közölni a döntési lefedettséget, helyes tartózkodást, téves elfogadást és téves elutasítást. Indokolt, előre befagyasztott költségsúlyok nélkül ezekből nem képezhető egyetlen összesített veszteségpontszám.
 
 ## 4. Implementáció és forrásalap
 
