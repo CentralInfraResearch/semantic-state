@@ -2,7 +2,7 @@
   "schema": "cir-literature-review-records/v1",
   "topic": "CIR-03",
   "phase": "CIR-LITERATURE-REVIEW-001",
-  "manuscript_version": "v0.12",
+  "manuscript_version": "v0.13",
   "baseline_commit": "50d6ac30",
   "baseline_files": {
     "english": {
@@ -199,6 +199,40 @@
       ],
       "relation_to_CIR": "Prior formal provenance preservation through semantic inference.",
       "novelty_effect": "Falsifies broad claim that semantic inference with provenance is novel."
+    },
+    {
+      "authors": [
+        "Adriane Chapman",
+        "Barbara Blaustein",
+        "Christopher Elsaesser"
+      ],
+      "title": "Provenance-based Belief",
+      "year": 2010,
+      "venue": "USENIX Workshop on the Theory and Practice of Provenance (TaPP 2010)",
+      "doi": null,
+      "url": "https://www.usenix.org/legacy/event/tapp10/tech/full_papers/chapman.pdf",
+      "access_level": "full_text_read",
+      "access_url": "https://www.usenix.org/legacy/event/tapp10/tech/full_papers/chapman.pdf",
+      "sections_pages_reviewed": [
+        "abstract",
+        "provenance and belief model"
+      ],
+      "research_question": "How can provenance contribute to normative trust inference about data?",
+      "formal_model": "Causal network combines provenance dependencies with conditional accuracy assessments for sources and transformations.",
+      "methodology": "Conceptual/model-based proposal with formal probabilistic inference framing; not a Forms–Engine experiment.",
+      "population": "Model and illustrative data-trust scenarios; no CIC-like software population.",
+      "results": "Provenance alone is insufficient for rigorous trust decisions; source/transformation accuracy can be combined with provenance to infer belief.",
+      "validity_conditions": [
+        "Source and transformation accuracy assessments are available and meaningful",
+        "The causal dependency structure captures relevant provenance relationships"
+      ],
+      "limitations": [
+        "Does not test infrastructure state decisions",
+        "Does not isolate authored/default origin from observation certainty in CIC semantics",
+        "No empirical validation of the CIR-specific integration path"
+      ],
+      "relation_to_CIR": "Direct conceptual counterexample to claiming provenance-sensitive decision support or lineage-plus-confidence composition as novel.",
+      "novelty_effect": "Substantially narrows CIR-03 novelty; only the CIC-path-specific transmission and independent decision effect remain open."
     }
   ],
   "comparative_axes": [
@@ -211,7 +245,8 @@
   "limitations": [
     "Targeted narrative and citation-chained search, not systematic; not all cited follow-on literature screened.",
     "Citation chasing was selective, not exhaustive.",
-    "Access status is stated per record; inaccessible full text was not inferred from abstract."
+    "Access status is stated per record; inaccessible full text was not inferred from abstract.",
+    "This targeted gap-closure pass is selective, not systematic or exhaustive; forward citation chasing and full-text access remain incomplete where recorded."
   ],
   "claim_status": "proposed",
   "experiments_started": false,
@@ -230,5 +265,21 @@
       "relation": "distinguishes provenance records and operational use"
     }
   ],
-  "deduplication_policy": "Deduplicate versions/records that refer to the same underlying study by DOI and work identity; an expanded journal version and conference version are one evidence family, not independent evidence. Distinct studies are not pooled solely because they share authors or topic."
+  "deduplication_policy": "Deduplicate versions/records that refer to the same underlying study by DOI and work identity; an expanded journal version and conference version are one evidence family, not independent evidence. Distinct studies are not pooled solely because they share authors or topic.",
+  "gap_closure": {
+    "scope": "Targeted literature gap closure only; this does not repeat the prior search and is not systematic or exhaustive.",
+    "high_impact_findings": [
+      "Provenance-based Belief combines provenance with source/transformation accuracy for normative trust inference; general provenance-sensitive decision novelty is not defensible.",
+      "Remaining question is specific to separate origin/certainty transmission and decision effects in the pinned Forms–Engine path under an independent oracle."
+    ],
+    "manuscript_impact": "Remove broad priority/firstness implications; retain only a precise, source-pinned question distinct in unit, semantics and evaluation outcome.",
+    "closure_criteria": [
+      "Complete direct construct/definition comparison against closest prior models",
+      "Record access level for every cited source and do not infer unavailable full text",
+      "Independent critical review of source interpretation",
+      "Keep new empirical work and original claims separate"
+    ],
+    "external_collaboration": "Independent domain expert/oracle definition needed before decision-accuracy study.",
+    "status": "targeted_gap_findings_integrated; literature closure not claimed"
+  }
 }
