@@ -1,6 +1,6 @@
 # Provenance-Preserving Semantic State: Origin, Observation Certainty, and Decision Boundaries
 
-**Working manuscript v0.9 · 2026-12-14**  
+**Working manuscript v0.10 · 2026-12-14**  
 **Research claim:** CIR-03-C001 — proposed  
 **Confirmatory result:** none  
 **Review status:** research draft; not peer reviewed
