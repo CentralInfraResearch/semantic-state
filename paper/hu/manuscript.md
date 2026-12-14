@@ -1,6 +1,6 @@
 # Provenienciaőrző szemantikai állapot: eredet, megfigyelési bizonyosság és döntési határok
 
-**Munkakézirat v0.8 · 2026-12-14**  
+**Munkakézirat v0.9 · 2026-12-14**  
 **Kutatási állítás:** CIR-03-C001 — proposed  
 **Megerősítő eredmény:** nincs  
 **Review-státusz:** draft; szakmai lektorálás még nem történt
