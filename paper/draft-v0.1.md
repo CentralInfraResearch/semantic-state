@@ -23,7 +23,7 @@ If both questions are studied together, the protocol must use a factorial design
 
 The question is narrower than whether provenance or origin metadata is useful in general. Metadata preservation alone is not evidence of an accuracy improvement. The added information must reach the decision boundary, affect decisions where the ground truth says it should, and avoid changing decisions in origin-insensitive controls.
 
-CIR-03-C001 remains **proposed**. Its claim-level evidence and review references remain empty. The source audit reported here is exploratory implementation evidence, not a confirmatory comparison or claim promotion.
+CIR-03-C001 remains **proposed** and references CIR-03-E001; it has no review reference. The source audit reported here is exploratory implementation evidence, not a confirmatory comparison or claim promotion.
 
 ## 2. Related work
 
@@ -99,6 +99,16 @@ The literature review remains preliminary. RFC 6243 and YANG NMDA are search lea
 ## 8. Conclusion
 
 CIR-03 asks whether value origin and observation certainty improve semantic decision correctness against a value-only baseline. The inspected Forms source retains origin during normalization, but the pinned L2 bridge forwards values only, and the Engine route used by that CI reconstructs incoming intent as authored. The source-defined decision oracle needed to label origin-sensitive cases is also missing. Therefore, the current evidence supports a concrete integration-boundary finding and a blocked experimental design, not a comparative result. CIR-03-C001 remains proposed, with no confirmatory result and no claim promotion.
+
+## Reproducibility
+
+The source-level integration finding is scoped to the exact Forms and Engine revisions and workflow described in the CIR-03 evidence dossier. The Forms revision preserves authored/default origin during normalization; the L2 bridge forwards values without that origin; the Go Engine adapter used by that route reconstructs incoming intent as authored. The separate WP3 Go/Rust acceptance pins are different revisions and must not be presented as the runtime used by the L2 CI.
+
+The 58 shared protocol vectors, the 355-mutant population (28 non-viable; 327 viable), and the L2 receipt checks are distinct evidence families. The 280/327 and 324/327 mutation outcomes are repeated assessments of the same viable population, not 710 independent mutants. The L2 run accepted seven receipts and rejected 34 modified or foreign receipts; it does not exercise origin-aware decisions. Some upstream raw digests and a previously inspected source revision are unavailable; unavailable sources are excluded or marked UNKNOWN. No independent oracle or V/O/C/OC outcome corpus exists.
+
+## Supplementary Artifacts
+
+The package references the pinned Forms source, the exact L2 workflow and Engine revision, the separate WP3 pins, the protocol-vector corpus, mutation reports, and receipt evidence through `CIR-03-E001`. For each item it records the measurement unit and evidence family to prevent double counting. Reproduction of the source-path finding requires retrieving the pinned source blobs and inspecting the bridge-to-adapter path; reproduction of the published CI result requires the cited workflow run and its retained artifacts. A new V/O experiment is not included, and missing raw blob digests remain UNKNOWN.
 
 ## References
 
