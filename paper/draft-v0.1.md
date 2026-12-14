@@ -1,6 +1,6 @@
 # Provenance-Preserving Semantic State: Origin, Observation Certainty, and Decision Boundaries
 
-**Working manuscript v0.10 · 2026-12-14**  
+**Working manuscript v0.11 · 2026-12-14**  
 **Research claim:** CIR-03-C001 — proposed  
 **Confirmatory result:** none  
 **Review status:** research draft; not peer reviewed
@@ -76,7 +76,7 @@ The pinned source contracts do not specify an oracle action that must differ whe
 
 ## Historical evidence integration
 
-The Engine WP3 acceptance records 58 shared protocol-2 vectors and a fixed 355-mutant population. The initial test set killed 280 of 327 viable mutants, with 34 survivors and 13 timeouts; the corrected tests killed 324, with three survivors classified as equivalent or unreachable by construction, while 28 mutants were non-viable in both counts. These repeated runs concern one mutant population, not 710 independent mutants. A separate Forms L2 run accepted seven receipts and rejected 34 altered or foreign receipts. Source inspection shows the Forms-to-Engine key/value bridge drops origin and the adapter reconstructs `Authored`; this is an integration-boundary finding, not evidence that origin-aware decisions improve accuracy. The proposed V/O study still needs an independent oracle and origin × certainty separation.
+The Engine WP3 acceptance compared the same 355 mutant identities across two test-suite states: 28 were non-viable in both and are excluded from the viable denominator (327). Paired by identity, outcomes changed as follows: 280 caught→caught; 13 timeout→caught; 31 missed→caught; 3 missed→missed; and 28 non-viable→non-viable. The expanded suite therefore caught 324/327 viable mutants; three remained missed. The source does not establish those three as equivalent or unreachable, so they are not relabeled. A duplicate run at the expanded-suite head repeats the same population, not another 355 mutants. A separate Forms L2 run accepted seven receipts and rejected 34 altered or foreign receipts. Source inspection shows the Forms-to-Engine key/value bridge drops origin and the adapter reconstructs `Authored`; this is an integration-boundary finding, not evidence that origin-aware decisions improve accuracy. The proposed V/O study still needs an independent oracle and origin × certainty separation.
 
 The item-level provenance, scope, relation, source revision, deduplication family and limitations are recorded in [the historical evidence dossier](../artifacts/CIR-03-E001-dossier.json). The dossier is an evidence index, not a substitute for the pinned upstream records. Raw upstream SHA-256 values not available in this pass remain marked UNKNOWN.
 
@@ -105,6 +105,8 @@ CIR-03 asks whether value origin and observation certainty improve semantic deci
 The source-level integration finding is scoped to the exact Forms and Engine revisions and workflow described in the CIR-03 evidence dossier. The Forms revision preserves authored/default origin during normalization; the L2 bridge forwards values without that origin; the Go Engine adapter used by that route reconstructs incoming intent as authored. The separate WP3 Go/Rust acceptance pins are different revisions and must not be presented as the runtime used by the L2 CI.
 
 The 58 shared protocol vectors, the 355-mutant population (28 non-viable; 327 viable), and the L2 receipt checks are distinct evidence families. The 280/327 and 324/327 mutation outcomes are repeated assessments of the same viable population, not 710 independent mutants. The L2 run accepted seven receipts and rejected 34 modified or foreign receipts; it does not exercise origin-aware decisions. Some upstream raw digests and a previously inspected source revision are unavailable; unavailable sources are excluded or marked UNKNOWN. No independent oracle or V/O/C/OC outcome corpus exists.
+
+The 11 recovered WP3 ZIP files are preserved as a local working archive. Their provider-reported outer digests were recomputed and matched for all 11; ZIP CRC checks passed for all eight raw shard archives, and mutant identities/outcomes were parsed and paired. CRC checks ZIP-member consistency, not source authenticity. No archived executable or historical test was run during recovery. The [archive manifest](supplementary/CIR-03-WP3-mutation-archive-manifest.json) records run IDs, source heads, artifact IDs, digests, pairing and limits; the binary ZIPs remain local and are not included in this repository.
 
 ## Supplementary Artifacts
 
