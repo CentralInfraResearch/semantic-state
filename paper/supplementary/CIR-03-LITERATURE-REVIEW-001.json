@@ -215,5 +215,19 @@
   ],
   "claim_status": "proposed",
   "experiments_started": false,
-  "claim_promoted": false
+  "claim_promoted": false,
+  "citation_chasing": [
+    {
+      "seed": "Provenance Semirings (2007)",
+      "direction": "forward/topic follow-up",
+      "followed": "Calvanese et al. (IJCAI 2019) and Bourgaux et al. (IJCAI 2020), which formalize provenance propagation in OBDA and ELHr.",
+      "relation": "later formal provenance-aware reasoning; not an exhaustive citation graph"
+    },
+    {
+      "seed": "PROV / provenance decision literature",
+      "direction": "backward",
+      "followed": "Keshavarz et al. (2014) provenance definitions and prior data-quality/trust work; W3C PROV constraints.",
+      "relation": "distinguishes provenance records and operational use"
+    }
+  ]
 }
