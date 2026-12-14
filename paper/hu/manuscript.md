@@ -27,6 +27,14 @@ Az eredet-metaadatnak jelentős előzményei vannak. Az [RFC 8342, Network Manag
 
 E munkák jelentős előzményt adnak a proveniencia, eredetvonal és eredet-metaadat terén. Az itt áttekintett bizonyítékok alapján azonban nem válaszolják meg, hogy a kifejezetten megadott/alapértelmezett eredet és a megfigyelési bizonyosság adott kombinációja változtatja-e a döntések helyességét a CIC Forms–Engine útvonalán. Az összevetés kezdeti, nem szisztematikus áttekintés, nem újdonsági értékelés. Az RFC 6243 és a YANG NMDA keresési irányként merült fel, de relevanciájukat és lefedettségüket ez a draft nem vizsgálta.
 
+### A proveniencia már formális lekérdezésekben és működési döntésekben is szerepel
+
+A proveniencia nem korlátozódik utólagos magyarázatra. A proveniencia-szemiringek algebrai keretet adnak a pozitív relációs lekérdezések és a Datalog „miért” provenienciájához (Green, Karvounarakis és Tannen, PODS 2007, [DOI 10.1145/1265530.1265535](https://doi.org/10.1145/1265530.1265535); [teljes tanulmány](https://www.cs.ucdavis.edu/~green/papers/pods07.pdf)). A W3C PROV Constraints a provenienciarekordok érvényességi és konzisztenciafeltételeit írja elő; ezek teljesítése önmagában nem bizonyítja, hogy a rögzített esemény valódi, friss vagy megbízható ([W3C-ajánlás, 2–3. §](https://www.w3.org/TR/prov-constraints/)).
+
+Közvetlenebb előzmény Keshavarz, Huynh és Moreau munkája: a provenienciát futás közben használják a CollabMap adatminőségi és befejezettségi döntéseihez, explicit érvényességi, megbízhatósági és befejezettségi mérőkkel (2014, [DOI 10.1007/978-3-319-16462-5_4](https://doi.org/10.1007/978-3-319-16462-5_4); [szerzői teljes szöveg](https://eprints.soton.ac.uk/365013/1/ProvenanceForOnlineDecisionMaking.pdf)). Calvanese és mtsai az ontológiaalapú adathozzáférésben és lekérdezéskiértékelésben terjesztik tovább a provenienciát, Bourgaux és mtsai pedig formalizálják az ELHr provenienciáját, és elemzik a következtetéshez szükséges algebrai szerkezetet (IJCAI 2019, [DOI 10.24963/ijcai.2019/224](https://doi.org/10.24963/ijcai.2019/224); IJCAI 2020, [DOI 10.24963/ijcai.2020/258](https://doi.org/10.24963/ijcai.2020/258)). Ezek az eredmények cáfolják a provenienciaalapú döntéshozatalra vagy következtetésmegőrzésre vonatkozó tág újdonságállításokat.
+
+A fennmaradó kérdés nem az, hogy a proveniencia általában befolyásolhat-e döntést. Hanem az, hogy a meghatározott Forms–Engine útvonal külön megőrzi-e az érték eredetét és a megfigyelés bizonyosságát, és ezek külön-külön relevánsak-e a forrásszemantikából rögzített orákulum szerint. A korábbi munkák ezt tesztelhető rendszerkérdéssé, nem általános proveniencia-újdonsággá teszik. A jelenlegi L2 útvonal a döntési pont előtt elveszíti az eredetet, a független orákulum pedig még hiányzik.
+
 ## 3. Kutatási terv
 
 A tervezett összehasonlítás két döntési feltételt használ:
@@ -121,3 +129,14 @@ A csomag a rögzített Forms-forrást, a pontos L2 workflow-t és Engine-revízi
 5. Buneman, P., Khanna, S. és Tan, W.-C. (2001). “Why and Where: A Characterization of Data Provenance.” ICDT 2001. [https://doi.org/10.1007/3-540-44503-X_20](https://doi.org/10.1007/3-540-44503-X_20).
 6. Benjelloun, O., Das Sarma, A., Halevy, A. Y., Theobald, M. és Widom, J. (2008). “Databases with Uncertainty and Lineage.” VLDB Journal. [https://doi.org/10.1007/s00778-007-0080-z](https://doi.org/10.1007/s00778-007-0080-z).
 7. [Forms L2 evaluator és receipt CI-futás](https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/47526432543).
+
+### További feldolgozott szakirodalom
+
+- W3C Provenance Working Group. (2013). PROV Constraints. W3C Recommendation. https://www.w3.org/TR/prov-constraints/.
+
+### További feldolgozott szakirodalom
+
+- Green, T. J., Karvounarakis, G., & Tannen, V. (2007). Provenance Semirings. *Proceedings of PODS 2007*, 31–40. https://doi.org/10.1145/1265530.1265535.
+- Keshavarz, A. S., Huynh, T. D., & Moreau, L. (2014). Provenance for Online Decision Making. *LNCS 8628*, 44–55. https://doi.org/10.1007/978-3-319-16462-5_4.
+- Calvanese, D., et al. (2019). Enriching Ontology-based Data Access with Provenance. *Proceedings of IJCAI 2019*, 1616–1623. https://doi.org/10.24963/ijcai.2019/224.
+- Bourgaux, M.-L., et al. (2020). Provenance for the Description Logic ELHr. *Proceedings of IJCAI 2020*, 1862–1869. https://doi.org/10.24963/ijcai.2020/258.
