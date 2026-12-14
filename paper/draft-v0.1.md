@@ -1,6 +1,6 @@
 # Provenance-Preserving Semantic State: Origin, Observation Certainty, and Decision Boundaries
 
-**Working manuscript v0.7 · 2026-12-13**  
+**Working manuscript v0.9 · 2026-12-14**  
 **Research claim:** CIR-03-C001 — proposed  
 **Confirmatory result:** none  
 **Review status:** research draft; not peer reviewed
@@ -13,9 +13,13 @@ This paper asks whether preserving value origin and observation certainty change
 
 Semantic state comparison can encounter cases in which equal scalar values have different histories. A field whose value was explicitly authored and the same value supplied by a schema default may compare equal under a value-only procedure, even though their origins can matter to a later policy or audit question. A related distinction concerns observation certainty: a field omitted because it was not queried is not necessarily equivalent to a field observed to be absent. Collapsing “unknown” into “not present” can change what a decision means.
 
-CIR-03 studies whether retaining value origin and observation certainty improves the correctness of downstream semantic decisions. The research question is:
+CIR-03 separates two candidate factors: value origin and observation certainty. The existing V/O comparison holds coverage information constant within each matched pair, so that comparison isolates an origin effect; it does not estimate the independent contribution of observation certainty. The research question is therefore split:
 
-> **Under source-defined and independently justified decision rules, does preserving value origin and observation certainty produce more correct decisions than an explicit value-only baseline?**
+> **Primary candidate question:** under source-defined and independently justified rules, does adding value-origin information change decision correctness relative to a value-only condition when observation certainty is held fixed?
+>
+> **Separate candidate question:** does adding observation-certainty information change decision correctness, and does that effect interact with origin?
+
+If both questions are studied together, the protocol must use a factorial design with four conditions: V (no origin, no certainty metadata), O (origin only), C (certainty only), and OC (both). For a clean origin contrast, compare V/O and C/OC at matched certainty; for a clean certainty contrast, compare V/C and O/OC at matched origin. The current upstream L2 path cannot execute these four conditions. This is a proposed design clarification, not a completed experiment or frozen primary endpoint.
 
 The question is narrower than whether provenance or origin metadata is useful in general. Metadata preservation alone is not evidence of an accuracy improvement. The added information must reach the decision boundary, affect decisions where the ground truth says it should, and avoid changing decisions in origin-insensitive controls.
 
@@ -36,9 +40,9 @@ The intended comparison has two decision conditions:
 
 For each case, the outcome must be judged against ground truth specified independently of the implementation labels. The design should include both origin-sensitive cases, where the source-defined policy requires a different decision, and origin-insensitive controls, where changing origin alone must not alter the decision. Candidate case families include authored versus defaulted equality; explicit, missing, and unknown observations; FULL versus DELTA observations; and collections whose order changes while stable identity does not. Malformed or duplicate keys and cross-language agreement are additional candidate controls.
 
-A complete, reviewable protocol still needs a versioned fixture corpus, an explicit decision task, independently supported ground-truth rules, a representation for incomplete observations, and an adjudication process blind to implementation labels. The accepted protocol has selected paired accuracy difference as its primary endpoint; false acceptance, false drift, abstention/unknown handling, and cross-language disagreement remain separately reported outcomes. A correct abstention must be distinguished from decision coverage. The corpus is not frozen, and no V/O measurement result is available.
+A complete, reviewable protocol still needs a versioned fixture corpus, an explicit decision task, independently supported ground-truth rules, a representation for incomplete observations, and an adjudication process blind to implementation labels. The source frame must include origin-insensitive and certainty-insensitive cases, not only cases selected because origin appears useful; report the bounded source-frame share of each case family without presenting it as population prevalence. Separate effects should be reported with exact-action accuracy, decision coverage, correct abstention, false acceptance, and false rejection. A single cost-weighted score is inappropriate unless its error and abstention weights are independently justified and frozen before outcomes. The accepted protocol has selected paired accuracy difference as its primary endpoint; false acceptance, false drift, abstention/unknown handling, and cross-language disagreement remain separately reported outcomes. A correct abstention must be distinguished from decision coverage. The corpus is not frozen, and no V/O measurement result is available.
 
-The critical design prerequisite is an oracle: a source-defined or otherwise independently justified rule connecting the case’s origin and certainty to the correct decision. Without that rule, an origin-sensitive label would be researcher-invented rather than ground truth. If no such oracle can be established, the case is not eligible for confirmatory scoring and must remain unresolved.
+The critical design prerequisite is an oracle: a source-defined or otherwise independently justified rule connecting each factor and case to the correct decision. Without that rule, an origin- or certainty-sensitive label would be researcher-invented rather than ground truth. If the source defines no such distinction, retain the case as origin-insensitive, certainty-insensitive, or `UNVERIFIABLE` as appropriate; do not manufacture a policy to make one condition win. If no such oracle can be established, the case is not eligible for confirmatory scoring and must remain unresolved.
 
 ## 4. Implementation and source basis
 
@@ -62,7 +66,7 @@ The inspected L2 bridge currently removes the origin-bearing information before 
 
 ## 5. Results and available evidence
 
-The source-level result is that the current upstream Forms–Engine L2 route is value-only at the decision boundary. Forms can materialize `authored` or `schema_default` origin, but `intentOf(m)` forwards values only. The Go Engine adapter then reconstructs each incoming intent as authored and the plan compares resolved values. Thus, the existing route cannot execute an origin-aware condition as specified by this study.
+The source-level result is that the current upstream Forms–Engine L2 route is value-only at the decision boundary. The source review did not establish whether dropping origin was an intentional design choice or an integration omission: no pinned rationale was found in the inspected route. The defensible result is the observed information-loss boundary; classifying it as a defect or design decision requires additional upstream evidence. Forms can materialize `authored` or `schema_default` origin, but `intentOf(m)` forwards values only. The Go Engine adapter then reconstructs each incoming intent as authored and the plan compares resolved values. Thus, the existing route cannot execute an origin-aware condition as specified by this study.
 
 The existing [Forms L2 CI run](https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/47526432543) passed its real evaluator and receipt checks. It does not test an origin-aware decision and is not a V/O result.
 
@@ -82,9 +86,9 @@ The source-derived origin-insensitive control is useful as a candidate for a fut
 
 This is an implementation and source audit, not a systematic literature review or confirmatory experiment. The local `cic-observe-core` revision inspected during the earlier source survey is not retrievable from its public remote at that SHA and is excluded from the reproducible source inventory until an immutable public revision is identified.
 
-No independent operational ground truth, blinded adjudication, frozen versioned corpus, corpus-wide decision accuracy, or claim-level scientific review is recorded. The protocol’s primary endpoint is specified, but no corpus-wide measurement has been run. The source-derived Rust control is an unexecuted candidate. The existing L2 CI run tests the real evaluator and receipts but not origin-aware behavior. The separately reviewed Rust Engine pin is not the Go Engine revision used in the cited L2 CI.
+No independent operational ground truth, blinded adjudication, frozen versioned corpus, corpus-wide decision accuracy, or claim-level scientific review is recorded. The draft’s paired accuracy endpoint applies to the origin contrast at fixed coverage; it does not test the independent certainty effect or their interaction. The protocol’s primary endpoint is specified, but no corpus-wide measurement has been run. The source-derived Rust control is an unexecuted candidate. The existing L2 CI run tests the real evaluator and receipts but not origin-aware behavior. The separately reviewed Rust Engine pin is not the Go Engine revision used in the cited L2 CI.
 
-The literature review remains preliminary. RFC 6243 and YANG NMDA are search leads whose relevance and coverage have not been assessed. Passing repository CI establishes only the software checks that ran; it does not validate CIR-03-C001.
+The literature review remains preliminary. RFC 6243 and YANG NMDA are search leads whose relevance and coverage have not been assessed. The present analysis has no independent decision oracle, no source-frame estimate of how often origin or observation certainty changes a real decision, and no executed origin-aware path. It therefore reports an integration-boundary finding, not comparative decision accuracy. Passing repository CI establishes only the software checks that ran; it does not validate CIR-03-C001.
 
 ## 8. Conclusion
 
