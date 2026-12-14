@@ -229,5 +229,6 @@
       "followed": "Keshavarz et al. (2014) provenance definitions and prior data-quality/trust work; W3C PROV constraints.",
       "relation": "distinguishes provenance records and operational use"
     }
-  ]
+  ],
+  "deduplication_policy": "Deduplicate versions/records that refer to the same underlying study by DOI and work identity; an expanded journal version and conference version are one evidence family, not independent evidence. Distinct studies are not pooled solely because they share authors or topic."
 }
