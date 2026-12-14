@@ -35,6 +35,11 @@ Közvetlenebb előzmény Keshavarz, Huynh és Moreau munkája: a provenienciát 
 
 A fennmaradó kérdés nem az, hogy a proveniencia általában befolyásolhat-e döntést. Hanem az, hogy a meghatározott Forms–Engine útvonal külön megőrzi-e az érték eredetét és a megfigyelés bizonyosságát, és ezek külön-külön relevánsak-e a forrásszemantikából rögzített orákulum szerint. A korábbi munkák ezt tesztelhető rendszerkérdéssé, nem általános proveniencia-újdonsággá teszik. A jelenlegi L2 útvonal a döntési pont előtt elveszíti az eredetet, a független orákulum pedig még hiányzik.
 
+
+### Gap-closure megállapítás: az eredet és a forrásmegbízhatóság már együtt támogathat döntési következtetést
+
+A tág „az eredet döntési relevanciája újdonság” állítás közvetlen ellenpéldája Chapman, Blaustein és Elsaesser *Provenance-based Belief* című munkája (TAPP 2010). Oksági modelljük az eredetfüggőségeket az adatforrások és transzformációk becsült pontosságával kapcsolja össze, hogy következtessenek a világállapotokba vetett bizalomra; a cikk kifejezetten amellett érvel, hogy az eredet önmagában nem elegendő szigorú bizalmi döntésekhez ([teljes konferenciacikk, absztrakt és modell](https://www.usenix.org/legacy/event/tapp10/tech/full_papers/chapman.pdf)). Ez fogalmilag közel áll az adatvonal és a megfigyelési megbízhatóság szétválasztásához, de valószínűségi adatbizalmi modell, nem a CIR Forms–Engine útvonala, és nem igazolja a CIC-re jellemző hatást. Ezért sem az eredetérzékeny döntés, sem az eredet és bizonyosság összekapcsolása nem állítható újdonságként. A védhető, nyitott kérdés szűkebb: a rögzített Forms–Engine integrációban külön továbbítódik-e az értékeredet és a megfigyelési bizonyosság, és egy forrásszemantikából levezetett oracle szerint külön-külön módosítják-e a döntést. Ehhez eredettudatos upstream útvonal és független oracle kell; a szakirodalom egyiket sem helyettesíti.
+
 ## 3. Kutatási terv
 
 A tervezett összehasonlítás két döntési feltételt használ:
@@ -140,3 +145,5 @@ A csomag a rögzített Forms-forrást, a pontos L2 workflow-t és Engine-revízi
 - Keshavarz, A. S., Huynh, T. D., & Moreau, L. (2014). Provenance for Online Decision Making. *LNCS 8628*, 44–55. https://doi.org/10.1007/978-3-319-16462-5_4.
 - Calvanese, D., et al. (2019). Enriching Ontology-based Data Access with Provenance. *Proceedings of IJCAI 2019*, 1616–1623. https://doi.org/10.24963/ijcai.2019/224.
 - Bourgaux, M.-L., et al. (2020). Provenance for the Description Logic ELHr. *Proceedings of IJCAI 2020*, 1862–1869. https://doi.org/10.24963/ijcai.2020/258.
+- Chapman, A., Blaustein, B., & Elsaesser, C. (2010). Provenance-based Belief. *Proceedings of the USENIX Workshop on the Theory and Practice of Provenance (TaPP 2010)*. https://www.usenix.org/legacy/event/tapp10/tech/full_papers/chapman.pdf.
+
