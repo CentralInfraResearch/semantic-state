@@ -1,6 +1,6 @@
 # Provenienciaőrző szemantikai állapot: eredet, megfigyelési bizonyosság és döntési határok
 
-**Munkakézirat v0.10 · 2026-12-14**  
+**Munkakézirat v0.11 · 2026-12-14**  
 **Kutatási állítás:** CIR-03-C001 — proposed  
 **Megerősítő eredmény:** nincs  
 **Review-státusz:** draft; szakmai lektorálás még nem történt
@@ -76,7 +76,7 @@ A rögzített forrásszerződések nem írnak elő olyan oracle-döntést, amely
 
 ## Történeti evidencia integrálása
 
-Az Engine WP3 acceptance 58 közös protocol-2 vektort és egy rögzített, 355 mutánsból álló halmazt rögzít. A kezdeti tesztkészlet a 327 életképes mutánsból 280-at ölt meg; 34 túlélő és 13 timeout maradt. A korrigált tesztek 324-et öltek meg, három túlélőt ekvivalensnek vagy konstrukció szerint elérhetetlennek minősítettek; 28 mutáns mindkét összesítésben nem volt életképes. Ezek ismételt futások ugyanazon mutánspopuláción, nem 710 független mutáns. Egy külön Forms L2 futás hét receiptet elfogadott és 34 módosított vagy idegen receiptet elutasított. A forráskód szerint a Forms–Engine kulcs/érték híd elhagyja az eredetet, az adapter pedig `Authored` értéket állít vissza. Ez integrációs határ, nem bizonyíték arra, hogy az eredetérzékeny döntés pontosabb. A tervezett V/O vizsgálathoz továbbra is független oracle és az eredet × bizonyosság tényezők szétválasztása kell.
+Az Engine WP3 acceptance ugyanazt a 355 mutánsazonosságot hasonlította össze két tesztkészlet-állapotban: 28 mindkettőben nem volt életképes, ezért kimarad az életképes nevezőből (327). Az azonosság szerinti párosítás eredményátmenetei: 280 caught→caught; 13 timeout→caught; 31 missed→caught; 3 missed→missed; 28 non-viable→non-viable. A bővített tesztkészlet tehát a 327 életképes mutánsból 324-et kapott el; három továbbra is kimaradt. A forrás nem igazolja, hogy ez a három ekvivalens vagy elérhetetlen lenne, ezért nem címkézzük át őket. A bővített tesztkészlet HEAD-jén végzett duplikált futás ugyanazt a populációt ismétli, nem további 355 mutánst jelent. Egy külön Forms L2 futás hét receiptet elfogadott és 34 módosított vagy idegen receiptet elutasított. A forráskód szerint a Forms–Engine kulcs/érték híd elhagyja az eredetet, az adapter pedig `Authored` értéket állít vissza. Ez integrációs határ, nem bizonyíték arra, hogy az eredetérzékeny döntés pontosabb. A tervezett V/O vizsgálathoz továbbra is független oracle és az eredet × bizonyosság tényezők szétválasztása kell.
 
 A tételenkénti eredet, hatókör, kapcsolat, forrásrevízió, deduplikációs család és korlát a [történeti evidencia-dossziéban](../../artifacts/CIR-03-E001-dossier.json) található. A dosszié evidenciaindex, nem helyettesíti a rögzített upstream forrásokat. Az ebben a körben nem ellenőrzött nyers upstream SHA-256 értékek UNKNOWN státuszban maradnak.
 
@@ -105,6 +105,8 @@ A CIR-03 azt kérdezi, hogy az értékeredet és a megfigyelési bizonyosság ja
 A forráskód-szintű integrációs finding hatóköre a CIR-03 evidencia-dossziéban rögzített Forms- és Engine-revíziókra, valamint workflow-ra korlátozódik. A Forms-revízió a normalizálás során megőrzi az authored/default eredetet; az L2-híd az eredetmetaadat nélkül továbbítja az értékeket; az útvonal Go Engine adaptere authored eredetként rekonstruálja a beérkező intentet. A külön WP3 Go/Rust acceptance-rögzítések más revíziók, nem szabad őket az L2 CI által használt futásként bemutatni.
 
 Az 58 közös protokollvektor, a 355 mutánsból álló populáció (28 nem életképes; 327 életképes) és az L2 receipt-ellenőrzések külön evidenciacsaládok. A 280/327 és 324/327 mutációs eredmény ugyanazon életképes populáció ismételt értékelése, nem 710 független mutáns. Az L2 futás hét receiptet elfogadott és 34 módosított vagy idegen receiptet elutasított; eredetérzékeny döntést nem vizsgál. Egyes upstream nyers digestek és egy korábban ellenőrzött forrásrevízió nem érhető el; a hiányzó forrásokat kizárjuk vagy UNKNOWN státuszban hagyjuk. Független oracle és V/O/C/OC eredménykorpusz nincs.
+
+A visszanyert 11 WP3 ZIP-fájl helyi munkapéldányban van megőrizve. Mind a 11 külső digestet újraszámoltuk, és egyeztek a szolgáltató által közölt értékkel; a nyolc nyers shard-ZIP CRC-ellenőrzése sikeres volt, a mutánsazonosságokat és eredményeket beolvastuk, majd párosítottuk. A CRC a ZIP-elemek belső konzisztenciáját ellenőrzi, nem a forrás hitelességét. A visszanyerés során nem futtattunk archivált binárist vagy történeti tesztet. A [manifest](../supplementary/CIR-03-WP3-mutation-archive-manifest.json) rögzíti a futásazonosítókat, forrás-HEAD-eket, artifact ID-ket, digesteket, párosítást és korlátokat; a bináris ZIP-ek helyben maradnak, nem részei ennek a repositorynak.
 
 ## Kiegészítő artifactok
 
