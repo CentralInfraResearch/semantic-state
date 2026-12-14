@@ -1,0 +1,119 @@
+{
+  "archive_id": "CIR-03-WP3-MUTATION-001",
+  "status": "local persistent workspace copy; not an external immutable archive",
+  "retrieved_at_utc": "2026-12-14T17:49:16Z",
+  "repository": "CentralInfraCore/cic-primitive-engine",
+  "comparison": {
+    "initial": {
+      "workflow_run_id": 46509068585,
+      "run_head": "205ee0aaeb72387bb213e7f16abe51bf0bfdee28",
+      "code_under_test": "ba41861 (PR #71 states workflow-only change; base production code)",
+      "summary_artifact_id": 15421474827,
+      "summary_sha256": "5ad899d79ca30576b7c0e9daa8edb6a83b959bfae3f543d7ff7a9fdd0315180c",
+      "outcomes": {
+        "mutants": 355,
+        "caught": 280,
+        "missed": 34,
+        "timeout": 13,
+        "unviable": 28
+      }
+    },
+    "after_tests_added": {
+      "workflow_run_id": 46958056292,
+      "run_head": "109d3e2b57b7b21bef3c5e29e2f2335e422b9860",
+      "summary_artifact_id": 15649110000,
+      "summary_sha256": "296b4cffa7210d994bf6219906cf3f4c4b6d39854a9ce061f25575fe71a148b2",
+      "duplicate_same_head_run_id": 46958422021,
+      "duplicate_summary_artifact_id": 15648246232,
+      "duplicate_summary_sha256": "82c2b97adbbb59c36fc51bb17603974e3285e15eee8e5354dc8c567b9657b184",
+      "outcomes": {
+        "mutants": 355,
+        "caught": 324,
+        "missed": 3,
+        "timeout": 0,
+        "unviable": 28
+      }
+    }
+  },
+  "raw_shard_artifacts": [
+    {
+      "run": 46509068585,
+      "artifact_id": 15423540432,
+      "name": "mutants-shard-1",
+      "sha256": "70fa15d0349103f5430e0f07586a5b84c72f327cd1100c3ee11cbed61f5da91c",
+      "local_file": "cir03-artifact-15423540432.zip"
+    },
+    {
+      "run": 46509068585,
+      "artifact_id": 15423360213,
+      "name": "mutants-shard-3",
+      "sha256": "d8941d59c7811ff3aaef9e306f2d53f7b39121b3b617eef8ef45041b2aea1d0a",
+      "local_file": "cir03-artifact-15423360213.zip"
+    },
+    {
+      "run": 46509068585,
+      "artifact_id": 15423155981,
+      "name": "mutants-shard-0",
+      "sha256": "cb1c49e71d5a5c9fef4d74822f66762d34f2d926d6c38d3c6b61da433adf2897",
+      "local_file": "cir03-artifact-15423155981.zip"
+    },
+    {
+      "run": 46509068585,
+      "artifact_id": 15422916138,
+      "name": "mutants-shard-2",
+      "sha256": "e6ffb13db437d475c8103c27a3d5815fd2c8674bde607bafb9f27fa4420fe43f",
+      "local_file": "cir03-artifact-15422916138.zip"
+    },
+    {
+      "run": 46958056292,
+      "artifact_id": 15647341968,
+      "name": "mutants-shard-1",
+      "sha256": "15efd9d280c7e3e934dc25bd789a2cbe372161fd25a8e7b471675c5f9b453464",
+      "local_file": "cir03-artifact-15647341968.zip"
+    },
+    {
+      "run": 46958056292,
+      "artifact_id": 15647251885,
+      "name": "mutants-shard-2",
+      "sha256": "b961ea1310f8dae4ba9bb20cb102c718589ca47d90fcdfed399bc041718e57f4",
+      "local_file": "cir03-artifact-15647251885.zip"
+    },
+    {
+      "run": 46958056292,
+      "artifact_id": 15647199318,
+      "name": "mutants-shard-0",
+      "sha256": "401c2be2f330453d131bf4487512ba77907b7ec86fbc5d49c68dd37c7526e013",
+      "local_file": "cir03-artifact-15647199318.zip"
+    },
+    {
+      "run": 46958056292,
+      "artifact_id": 15646983577,
+      "name": "mutants-shard-3",
+      "sha256": "d59b11372a0baa2eefbf54347d18ce9278e17cf7b84b037c03e8e0ebfe5db25a",
+      "local_file": "cir03-artifact-15646983577.zip"
+    }
+  ],
+  "verification": {
+    "all_11_archive_zip_digests": "recomputed SHA-256 matches GitHub-reported digest",
+    "shards": "8/8 CRC/testzip valid; all mutant records and outcomes parsed; each run has 355 unique names across four shards with no shard overlap",
+    "mutant_population_match": "same 355/355 mutant names in initial and after-tests-added shard sets",
+    "outcome_transition_by_mutant": {
+      "CaughtMutant_to_CaughtMutant": 280,
+      "Timeout_to_CaughtMutant": 13,
+      "MissedMutant_to_CaughtMutant": 31,
+      "MissedMutant_to_MissedMutant": 3,
+      "Unviable_to_Unviable": 28
+    },
+    "binary_or_test_execution": "none; archived data inspected only"
+  },
+  "interpretation": {
+    "intervention": "PR #72 adds tests, fixtures, and documentation; its changed-file list has no production-code files, and cli/src/eval.rs contains only a cfg(test) module. PR #71 adds only the mutation workflow. The WP3 acceptance note states engine/src is byte-identical across the later test addition.",
+    "unit": "same individual mutant identity, paired across the earlier and expanded workspace test suites",
+    "result": "31 previously missed mutants and all 13 timeouts became caught; 3 missed mutants and 28 unviable mutants remained unchanged.",
+    "limits": [
+      "This measures mutation-suite sensitivity on one pinned codebase, not correctness of the Engine, origin-decision accuracy, or generalization to other codebases.",
+      "The 46958422021 run is a repeated run on the same head and has the same 324/3/0/28 summary; it is not an independent population or an extra set of mutants.",
+      "External replication and independent verifier are absent."
+    ]
+  }
+}
