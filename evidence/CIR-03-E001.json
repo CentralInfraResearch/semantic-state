@@ -1,0 +1,9 @@
+{
+  "id": "CIR-03-E001",
+  "description": "Version-pinned historical evidence dossier. This digest covers the repository-local dossier artifact, not the upstream raw artifacts. Item-level claim relations and provenance are in artifacts/CIR-03-E001-dossier.json.",
+  "path": "artifacts/CIR-03-E001-dossier.json",
+  "sha256": "3fc45a0f77ba5f58e230b7637bf25d9183aeaadf01c70ac29477eec5e1e114ad",
+  "source_repository": "CentralInfraCore/cic-primitive-engine",
+  "source_commit": "91c412d30fd4d510bcf0c9550125fcb84013f840",
+  "kind": "test"
+}
