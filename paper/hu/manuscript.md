@@ -1,6 +1,6 @@
 # Provenienciaőrző szemantikai állapot: eredet, megfigyelési bizonyosság és döntési határok
 
-**Munkakézirat v0.9 · 2026-12-14**  
+**Munkakézirat v0.10 · 2026-12-14**  
 **Kutatási állítás:** CIR-03-C001 — proposed  
 **Megerősítő eredmény:** nincs  
 **Review-státusz:** draft; szakmai lektorálás még nem történt
@@ -19,7 +19,7 @@ A CIR-03 azt vizsgálja, hogy az értékeredet és a megfigyelési bizonyosság 
 
 A kérdés szűkebb annál, hogy általában hasznos-e a proveniencia vagy az eredet-metaadat. A metaadat megőrzése önmagában nem bizonyít pontosságjavulást. A többletinformációnak el kell jutnia a döntési határig, ott változtatnia kell a döntést, ahol ezt a ground truth előírja, és változatlanul kell hagynia az eredetérzéketlen kontrollokat.
 
-A CIR-03-C001 státusza **proposed**. Az állításszintű evidencia- és review-hivatkozások üresek. Az itt közölt forrásaudit feltáró implementációs evidencia, nem megerősítő összehasonlítás vagy claim promotion.
+A CIR-03-C001 státusza **proposed**, és a CIR-03-E001 evidenciára hivatkozik; review-hivatkozása nincs. Az itt közölt forrásaudit feltáró implementációs evidencia, nem megerősítő összehasonlítás vagy claim promotion.
 
 ## 2. Kapcsolódó munkák
 
