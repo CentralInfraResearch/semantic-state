@@ -1,0 +1,23 @@
+{
+  "evidence_family": "C3-forms-engine-l2",
+  "evidence_id": "CIR-03-E010",
+  "integrity_note": "The evidence record SHA-256 covers this pointer JSON. source_artifact_sha256, when known, covers the separately identified upstream source bytes.",
+  "measurement_unit": "Receipt test cases in one workflow run",
+  "raw_bytes_in_this_repository": false,
+  "redistribution": "Workflow/run pointer only; no receipt bundle or log bytes copied",
+  "schema": "cir-evidence-pointer/1",
+  "source": {
+    "artifact_id": null,
+    "code_under_test_revision": null,
+    "commit": "3656153ca44cfeb902a5b3b73a6104e7ba325efe",
+    "path": ".github/workflows/l2-engine.yml and go/l2_engine_test.go; Actions run 47526432543",
+    "repository": "CentralInfraCore/cic-primitive-forms",
+    "run_id": "47526432543",
+    "url": "https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/47526432543"
+  },
+  "source_artifact_note": "CI log/receipt artifact digest was not retained in this package",
+  "source_artifact_sha256": "UNKNOWN",
+  "source_git_blob_sha": null,
+  "source_license_status": "Apache-2.0 at Forms pin; Engine dependency revision 109d3e2b57b7b21bef3c5e29e2f2335e422b9860 is LICENSE-REVIEW-REQUIRED",
+  "topic": "CIR-03"
+}

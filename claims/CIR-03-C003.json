@@ -1,0 +1,10 @@
+{
+  "evidence_refs": [
+    "CIR-03-E010"
+  ],
+  "falsification_criteria": "The exact run does not bind to the pinned workflow/source or its retained logs fail to show the stated 7 accepted and 34 rejected cases.",
+  "id": "CIR-03-C003",
+  "review_refs": [],
+  "statement": "The Forms–Engine L2 run 47526432543 reports seven accepted receipts and 34 altered or foreign receipts rejected on Forms revision 3656153ca44cfeb902a5b3b73a6104e7ba325efe.",
+  "status": "proposed"
+}

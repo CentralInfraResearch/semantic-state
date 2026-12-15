@@ -1,0 +1,17 @@
+{
+  "evidence_refs": [
+    "CIR-03-E002",
+    "CIR-03-E003",
+    "CIR-03-E004",
+    "CIR-03-E005",
+    "CIR-03-E006",
+    "CIR-03-E007",
+    "CIR-03-E008",
+    "CIR-03-E009"
+  ],
+  "falsification_criteria": "Reconciliation of all four shards in both runs fails to produce the same 355 identifiers or the stated outcome transitions; non-viable mutants must remain outside the 327-viable denominator.",
+  "id": "CIR-03-C002",
+  "review_refs": [],
+  "statement": "Across the same 355 mutant identifiers, the Engine WP3 historical test-suite comparison reports baseline outcomes 280 killed, 34 survived, 13 timeout and 28 non-viable, versus 324 killed, 3 survived, 0 timeout and 28 non-viable after tests/fixtures were added; 31 missed and 13 timeout mutants changed to caught, while 3 remained missed.",
+  "status": "proposed"
+}
