@@ -5,6 +5,6 @@
   "falsification_criteria": "The exact run does not bind to the pinned workflow/source or its retained logs fail to show the stated 7 accepted and 34 rejected cases.",
   "id": "CIR-03-C003",
   "review_refs": [],
-  "statement": "The Forms–Engine L2 run 47526432543 reports seven accepted receipts and 34 altered or foreign receipts rejected on Forms revision 3656153ca44cfeb902a5b3b73a6104e7ba325efe.",
+  "statement": "In the L2 Forms–Engine CI run, seven base receipts were accepted and 34 negative receipt variants were rejected; those 34 are derived variants, not 34 independent receipt samples. In three cases the Engine verifier did not see element evidence and only the Forms-side verifier checked it. This characterizes the tested integration path and does not establish an origin-aware decision oracle.",
   "status": "proposed"
 }
