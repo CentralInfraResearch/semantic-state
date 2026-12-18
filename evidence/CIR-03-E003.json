@@ -1,0 +1,9 @@
+{
+  "description": "Version-pinned source pointer; this repository contains metadata only. Upstream raw SHA-256: d8941d59c7811ff3aaef9e306f2d53f7b39121b3b617eef8ef45041b2aea1d0a. License: LICENSE-REVIEW-REQUIRED at the exact Engine source revision (no license file in that tree).",
+  "id": "CIR-03-E003",
+  "kind": "measurement",
+  "path": "artifacts/CIR-03-E003-source-pointer.json",
+  "sha256": "8ce84bbd3941734506acf0e1c6c8e099953d396f1b996f66a32ae0b8d1209461",
+  "source_commit": "205ee0aaeb72387bb213e7f16abe51bf0bfdee28",
+  "source_repository": "CentralInfraCore/cic-primitive-engine"
+}

@@ -1,0 +1,9 @@
+{
+  "description": "Version-pinned source pointer; this repository contains metadata only. Upstream raw SHA-256: UNKNOWN. License: Apache-2.0 at Forms pin; Engine dependency revision 109d3e2b57b7b21bef3c5e29e2f2335e422b9860 is LICENSE-REVIEW-REQUIRED.",
+  "id": "CIR-03-E010",
+  "kind": "source",
+  "path": "artifacts/CIR-03-E010-source-pointer.json",
+  "sha256": "60284ca8c9593913323a168755b19bb8c804beb67414c80d46fd47e54636f0fa",
+  "source_commit": "3656153ca44cfeb902a5b3b73a6104e7ba325efe",
+  "source_repository": "CentralInfraCore/cic-primitive-forms"
+}

@@ -1,0 +1,23 @@
+{
+  "evidence_family": "C3-wp3-mutation",
+  "evidence_id": "CIR-03-E007",
+  "integrity_note": "The evidence record SHA-256 covers this pointer JSON. source_artifact_sha256, when known, covers the separately identified upstream source bytes.",
+  "measurement_unit": "One shard of the 355-mutant population",
+  "raw_bytes_in_this_repository": false,
+  "redistribution": "Pointer only; historical ZIP is retained locally, not redistributed pending source-rights review",
+  "schema": "cir-evidence-pointer/1",
+  "source": {
+    "artifact_id": "15647251885",
+    "code_under_test_revision": "109d3e2b57b7b21bef3c5e29e2f2335e422b9860",
+    "commit": "109d3e2b57b7b21bef3c5e29e2f2335e422b9860",
+    "path": "Actions run 46958056292 artifact 15647251885 (mutants-shard-2)",
+    "repository": "CentralInfraCore/cic-primitive-engine",
+    "run_id": "46958056292",
+    "url": "https://github.com/CentralInfraCore/cic-primitive-engine/actions/runs/46958056292"
+  },
+  "source_artifact_note": null,
+  "source_artifact_sha256": "b961ea1310f8dae4ba9bb20cb102c718589ca47d90fcdfed399bc041718e57f4",
+  "source_git_blob_sha": null,
+  "source_license_status": "LICENSE-REVIEW-REQUIRED at the exact Engine source revision (no license file in that tree)",
+  "topic": "CIR-03"
+}
